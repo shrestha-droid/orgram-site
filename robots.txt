@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://orgram.branchhq.online/sitemap.xml

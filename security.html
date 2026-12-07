@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Security: who sees what in Orgram</title>
+<meta name="description" content="How permissions work in Orgram, in plain language: the rules the code enforces, how they were tested, and what is not built yet.">
+<link rel="canonical" href="https://orgram.branchhq.online/security.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orgram">
+<meta property="og:title" content="Security: who sees what in Orgram">
+<meta property="og:description" content="The permission rules the code enforces, how they were tested, and what is not built yet.">
+<meta property="og:url" content="https://orgram.branchhq.online/security.html">
+<meta property="og:image" content="https://orgram.branchhq.online/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-mark" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#C8102E"/><circle cx="12" cy="12" r="5.25" fill="none" stroke="#fff" stroke-width="2.25"/><circle cx="17.25" cy="6.75" r="1.75" fill="#fff"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h11.5M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-seal" viewBox="0 0 20 20"><path d="M10 2.25l1.9 1.4 2.35-.05.7 2.25 1.9 1.4-.75 2.25.75 2.25-1.9 1.4-.7 2.25-2.35-.05L10 17.75l-1.9-1.4-2.35.05-.7-2.25-1.9-1.4.75-2.25-.75-2.25 1.9-1.4.7-2.25 2.35.05z" fill="currentColor"/><path d="m7.25 10 1.9 1.9 3.6-3.8" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pending" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.4 2.4"/></symbol>
+    <symbol id="i-source" viewBox="0 0 20 20"><path d="M8.5 11.5a3 3 0 0 0 4.25 0l2.5-2.5a3 3 0 0 0-4.25-4.25l-.75.75M11.5 8.5a3 3 0 0 0-4.25 0l-2.5 2.5a3 3 0 0 0 4.25 4.25l.75-.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 20 20"><path d="M2 10s3-5.25 8-5.25S18 10 18 10s-3 5.25-8 5.25S2 10 2 10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.25" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 20 20"><rect x="4.25" y="8.75" width="11.5" height="8" rx="1.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.75 8.75V6.5a3.25 3.25 0 0 1 6.5 0v2.25" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-log" viewBox="0 0 20 20"><path d="M5 3.5h10a.75.75 0 0 1 .75.75v11.5a.75.75 0 0 1-.75.75H5a.75.75 0 0 1-.75-.75V4.25A.75.75 0 0 1 5 3.5zM7.5 7.5h5M7.5 10.5h5M7.5 13.5h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-person" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 16.5c.5-3 2.7-4.75 5.5-4.75s5 1.75 5.5 4.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-building" viewBox="0 0 20 20"><path d="M4 16.5V4.5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v12M12 8h3a1 1 0 0 1 1 1v7.5M2.75 16.5h14.5M7 7h2M7 10h2M7 13h2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 20 20"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3v2.5M12 3v2.5M8 14.5V17M12 14.5V17M3 8h2.5M3 12h2.5M14.5 8H17M14.5 12H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v4l2.75 1.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-server" viewBox="0 0 20 20"><rect x="3.5" y="3.5" width="13" height="5.5" rx="1.25" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3.5" y="11" width="13" height="5.5" rx="1.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 6.25h.01M6.5 13.75h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="./" aria-label="Orgram home"><svg aria-hidden="true"><use href="#i-mark"/></svg><span>Orgram</span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="./#how">How it works</a>
+      <a class="hide-xs" href="security.html" aria-current="page">Security</a>
+      <a class="hide-sm" href="pilot.html">Pilot</a>
+      <a class="btn btn-primary btn-sm" href="pilot.html">Request a pilot</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="page-hero" aria-labelledby="hero-h">
+    <div class="wrap page-hero-in">
+      <div>
+      <p class="eyebrow"><span class="pip" aria-hidden="true"></span>Security</p>
+      <h1 id="hero-h" class="display">Who sees what, in plain language<span class="stop">.</span></h1>
+      <p class="lede">You are deciding whether to put company knowledge into Orgram. This page explains how access works, the rules the code enforces, how we tested them, and what is not built yet.</p>
+      <nav class="toc" aria-label="On this page">
+        <a href="#model">How permissions work</a>
+        <a href="#guarantees">The rules</a>
+        <a href="#tested">How it was tested</a>
+        <a href="#not-built">Not built yet</a>
+      </nav>
+      </div>
+      <aside class="glance" aria-label="Security at a glance">
+        <p class="mono">At a glance, 7 Dec 2026</p>
+        <dl>
+          <div><dt>Automated tests passing</dt><dd>137</dd></div>
+          <div><dt>Rules the code enforces</dt><dd>10</dd></div>
+          <div><dt>Functions that decide a read</dt><dd>1</dd></div>
+          <div><dt>Items not built yet, listed below</dt><dd>5</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec" id="model" aria-labelledby="m-h">
+    <div class="wrap">
+      <header class="sec-head rv">
+        <p class="eyebrow"><b>01</b>The model</p>
+        <h2 id="m-h" class="h2">Spaces, roles and one check.</h2>
+      </header>
+      <div class="prose rv">
+        <p>Knowledge lives in <strong>spaces</strong>. A company space is open to every member of that company. A team space is open to its members. A person space belongs to one person. Spaces nest, and rearranging them never changes who can see what.</p>
+        <p>Inside a space, people are <strong>viewers</strong>, <strong>editors</strong> who may propose, or <strong>leads</strong> who may approve and share. Across the company there are <strong>owners</strong>, <strong>admins</strong>, <strong>members</strong> and outside <strong>guests</strong>.</p>
+        <p>Every read, whether by a person on screen, a guest with a link or an AI tool over MCP, goes through <strong>one function</strong> that decides yes or no. Search, the Map, summaries and context packs all filter through the same check before anything is returned.</p>
+      </div>
+      <div class="layers rv">
+        <div><span class="mono">People</span><h3 class="h3">See their spaces.</h3><p>Approved facts in spaces they belong to, plus proposals they made. Leads also see proposals waiting for them.</p></div>
+        <div><span class="mono">AI tools</span><h3 class="h3">See what their person sees.</h3><p>Each AI token is tied to one person and reads approved facts only. It can propose, never approve or share.</p></div>
+        <div><span class="mono">Guests</span><h3 class="h3">See what was shared.</h3><p>One fact or one space, read-only, for 1 to 90 days, and withdrawn whenever you choose.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="guarantees" aria-labelledby="g-h">
+    <div class="sec">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <p class="eyebrow"><b>02</b>The rules</p>
+          <h2 id="g-h" class="h2">Ten rules the code enforces.</h2>
+          <p class="lede">Each one has automated tests behind it. One test name is shown under each rule.</p>
+        </header>
+        <ol class="guarantees rv">
+          <li class="g"><span class="g-n" aria-hidden="true">01</span><h3>Deny by default.</h3><p>If no rule allows a read, the answer is no. An unknown person, token or link gets nothing.</p><code>test_unknown_principal_is_denied</code></li>
+          <li class="g"><span class="g-n" aria-hidden="true">02</span><h3>Missing and forbidden look identical.</h3><p>Asking for a fact you may not see gets the same answer as asking for one that does not exist. Probing reveals nothing.</p><code>test_missing_and_forbidden_look_the_same</code></li>
+          <li class="g"><span class="g-n" aria-hidden="true">03</span><h3>AI never approves.</h3><p>AI tools can propose facts. Only a human lead of that space approves them. AI tokens cannot approve, share or read proposals.</p><code>test_ai_proposes_but_cannot_approve_or_read_proposals</code></li>
+          <li class="g"><span class="g-n" aria-hidden="true">04</span><h3>An AI tool sees what its person sees.</h3><p>Never more. Approved facts only, and only in spaces its person may read.</p><code>test_ai_sees_only_what_its_user_sees</code></li>
+          <li class="g"><span class="g-n" aria-hidden="true">05</span><h3>Tokens are stored only as hashes.</h3><p>We keep the SHA-256 hash of each token, never the token itself. A copy of the database does not contain working tokens.</p><code>test_tokens_stored_hashed_only</code></li>
+          <li class="g"><span class="g-n" aria-hidden="true">06</span><h3>Revoking cuts live sessions.</h3><p>A revoked token, a disabled person or a withdrawn guest link stops working on the next request, including sessions already open.</p><code>test_revoked_token_cuts_off_a_live_principal</code></li>
+          <li class="g"><span class="g-n" aria-hidden="true">07</span><h3>Every read is logged.</h3><p>Allowed or denied, with the channel: screen, MCP or guest link. Owners and admins read the log. Nobody outside the company can.</p><code>test_log_records_allowed_and_denied_with_channel</code></li>
+          <li class="g"><span class="g-n" aria-hidden="true">08</span><h3>Secrets are redacted and refused.</h3><p>API keys, GitHub and Slack tokens, AWS access keys and private keys are redacted from what AI tools see, and refused when someone tries to save them.</p><code>test_secrets_never_in_or_out</code></li>
+          <li class="g"><span class="g-n" aria-hidden="true">09</span><h3>Summaries never reach further than their sources.</h3><p>If you cannot read every source of a summary, you do not see the summary. It stays marked "AI-written, not approved" until a lead approves it.</p><code>test_summary_hidden_from_readers_missing_a_source</code></li>
+          <li class="g"><span class="g-n" aria-hidden="true">10</span><h3>Managers read down, never across.</h3><p>Hierarchy sharing is off by default. When on, a manager reads what the people below them can read, never sideways or upwards, and never restricted facts.</p><code>test_never_sideways_or_upwards</code></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tested" aria-labelledby="t-h">
+    <div class="wrap">
+      <header class="sec-head rv">
+        <p class="eyebrow"><b>03</b>How it was tested</p>
+        <h2 id="t-h" class="h2">130+ tests that try to read what they should not.</h2>
+        <p class="lede">The backend has 137 automated tests, all passing on 7 December 2026. Most of them attack the permission check from a different side.</p>
+      </header>
+      <div class="table-wrap rv">
+        <table class="suites collapse">
+          <caption class="mono">Test suites in the backend</caption>
+          <thead><tr><th scope="col">Suite</th><th scope="col">What it attacks</th><th scope="col">Tests</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Core permissions</th><td>Cross-company and cross-team reads, approval rules, guests, expiry, revocation, token hashing, the read log</td><td>34</td></tr>
+            <tr><th scope="row">Hierarchy</th><td>Reading down at any depth, never sideways or up, restricted facts, who may set reporting lines</td><td>42</td></tr>
+            <tr><th scope="row">API and MCP</th><td>Token checks, filtered lists and search, AI proposals waiting for a human, secrets in and out, guest links</td><td>24</td></tr>
+            <tr><th scope="row">Files, summaries, Map, packs</th><td>Hidden nodes and edges, summaries with unreadable sources, context packs that must not leak, file paths</td><td>23</td></tr>
+            <tr><th scope="row">Web app</th><td>Approval inbox, connecting AI tools, revoking shares, guest pages, file access</td><td>10</td></tr>
+            <tr><th scope="row">Import and demo data</th><td>Imported notes land in spaces only their owner can read, secrets redacted on the way in</td><td>4</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th><td></td><td class="big">137</td></tr></tfoot>
+        </table>
+      </div>
+      <div class="side-notes rv">
+        <div><span class="mono">Where it runs</span><h3 class="h3">On your own server.</h3><p>Orgram runs on a server you control. Your knowledge does not need to leave it for your people or your AI tools to use it.</p></div>
+        <div><span class="mono">What you can check</span><h3 class="h3">The read log.</h3><p>Owners and admins can read every read, allowed or denied, with who asked, what they asked for and through which channel.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="not-built" aria-labelledby="n-h">
+    <div class="wrap">
+      <header class="sec-head rv">
+        <p class="eyebrow"><b>04</b>Honest status</p>
+        <h2 id="n-h" class="h2">What is not built yet.</h2>
+        <p class="lede">If something on this list is a requirement for you, tell us early. The order can change with what pilot companies need.</p>
+      </header>
+      <div class="table-wrap rv">
+        <table class="suites stack">
+          <caption class="sr-only">Features that are not built yet, with notes and status</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col">Notes</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Single sign-on (SSO)</th><td>Sign-in today uses access tokens.</td><td><span class="status not">Not built</span></td></tr>
+            <tr><th scope="row">Slack, Notion and Drive connectors</th><td>Files can be added to a space today.</td><td><span class="status not">Not built</span></td></tr>
+            <tr><th scope="row">End-to-end encryption</th><td>It conflicts with server-side search and AI summaries, so it is still a decision, not a plan.</td><td><span class="status open">Decision open</span></td></tr>
+            <tr><th scope="row">SOC 2 or any certification</th><td>No audit has been done. We will not show a badge until one has.</td><td><span class="status not">Not started</span></td></tr>
+            <tr><th scope="row">Mobile app</th><td>There is no native app.</td><td><span class="status not">Not built</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="closer" aria-labelledby="c-h">
+    <svg class="closer-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.25" fill="none" stroke="#fff" stroke-width=".22"/><circle cx="17.25" cy="6.75" r="1.3" fill="#fff"/></svg>
+    <div class="wrap closer-in">
+      <div>
+        <h2 id="c-h" class="display">Ask us the hard questions.</h2>
+        <p>Send us your security questionnaire, or the one rule your AI tools must never break. We will answer in writing.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-white" href="mailto:hello@branchhq.online?subject=Orgram%20security">Email a question <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-outline-white" href="pilot.html">See the pilot</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <a class="brand" href="./" aria-label="Orgram home"><svg aria-hidden="true"><use href="#i-mark"/></svg><span>Orgram</span></a>
+        <p>Shared company knowledge for people and their AI tools.</p>
+      </div>
+      <nav aria-label="Footer"><p class="mono">Product</p><ul><li><a href="./#how">How it works</a></li><li><a href="security.html">Security</a></li><li><a href="pilot.html">Pilot</a></li></ul></nav>
+      <div><p class="mono">Contact</p><ul><li><a href="mailto:hello@branchhq.online?subject=Orgram">hello@branchhq.online</a></li></ul></div>
+    </div>
+    <div class="foot-base"><a href="https://branchhq.online">Orgram, a Branch HQ product</a><span>© 2026 Branch HQ</span></div>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

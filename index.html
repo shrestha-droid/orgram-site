@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Orgram: company knowledge with a name on every fact</title>
+<meta name="description" content="Shared company knowledge for people and their AI tools. Every fact shows its owner, its source, who approved it and who may see it. People and AI propose, a human lead approves.">
+<link rel="canonical" href="https://orgram.branchhq.online/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orgram">
+<meta property="og:title" content="Orgram: company knowledge with a name on every fact">
+<meta property="og:description" content="Shared company knowledge for people and their AI tools. Every fact shows its owner, its source, who approved it and who may see it.">
+<meta property="og:url" content="https://orgram.branchhq.online/">
+<meta property="og:image" content="https://orgram.branchhq.online/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Orgram. Company knowledge with a name on every fact.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-mark" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#C8102E"/><circle cx="12" cy="12" r="5.25" fill="none" stroke="#fff" stroke-width="2.25"/><circle cx="17.25" cy="6.75" r="1.75" fill="#fff"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h11.5M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-seal" viewBox="0 0 20 20"><path d="M10 2.25l1.9 1.4 2.35-.05.7 2.25 1.9 1.4-.75 2.25.75 2.25-1.9 1.4-.7 2.25-2.35-.05L10 17.75l-1.9-1.4-2.35.05-.7-2.25-1.9-1.4.75-2.25-.75-2.25 1.9-1.4.7-2.25 2.35.05z" fill="currentColor"/><path d="m7.25 10 1.9 1.9 3.6-3.8" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pending" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.4 2.4"/></symbol>
+    <symbol id="i-source" viewBox="0 0 20 20"><path d="M8.5 11.5a3 3 0 0 0 4.25 0l2.5-2.5a3 3 0 0 0-4.25-4.25l-.75.75M11.5 8.5a3 3 0 0 0-4.25 0l-2.5 2.5a3 3 0 0 0 4.25 4.25l.75-.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 20 20"><path d="M2 10s3-5.25 8-5.25S18 10 18 10s-3 5.25-8 5.25S2 10 2 10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.25" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 20 20"><rect x="4.25" y="8.75" width="11.5" height="8" rx="1.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.75 8.75V6.5a3.25 3.25 0 0 1 6.5 0v2.25" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-log" viewBox="0 0 20 20"><path d="M5 3.5h10a.75.75 0 0 1 .75.75v11.5a.75.75 0 0 1-.75.75H5a.75.75 0 0 1-.75-.75V4.25A.75.75 0 0 1 5 3.5zM7.5 7.5h5M7.5 10.5h5M7.5 13.5h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-person" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 16.5c.5-3 2.7-4.75 5.5-4.75s5 1.75 5.5 4.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-building" viewBox="0 0 20 20"><path d="M4 16.5V4.5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v12M12 8h3a1 1 0 0 1 1 1v7.5M2.75 16.5h14.5M7 7h2M7 10h2M7 13h2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 20 20"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3v2.5M12 3v2.5M8 14.5V17M12 14.5V17M3 8h2.5M3 12h2.5M14.5 8H17M14.5 12H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v4l2.75 1.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-server" viewBox="0 0 20 20"><rect x="3.5" y="3.5" width="13" height="5.5" rx="1.25" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3.5" y="11" width="13" height="5.5" rx="1.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 6.25h.01M6.5 13.75h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="./" aria-label="Orgram home"><svg aria-hidden="true"><use href="#i-mark"/></svg><span>Orgram</span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="#how">How it works</a>
+      <a class="hide-xs" href="security.html">Security</a>
+      <a class="hide-sm" href="pilot.html">Pilot</a>
+      <a class="btn btn-primary btn-sm" href="pilot.html">Request a pilot</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <p class="eyebrow"><span class="pip" aria-hidden="true"></span>Shared knowledge for people and their AI tools</p>
+      <h1 id="hero-h" class="display">Company knowledge<br class="br-lg"> with a name on every fact<span class="stop">.</span></h1>
+      <div class="hero-copy">
+        <p class="lede">Every fact shows who owns it, where it came from, who approved it and who may see it. Your people and your AI tools read from the same record, and each sees only what they are allowed to.</p>
+        <div class="hero-act">
+          <div class="cta-row">
+            <a class="btn btn-primary" href="pilot.html">Request a pilot <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="security.html">Security model</a>
+          </div>
+          <p class="fine"><svg aria-hidden="true"><use href="#i-server"/></svg>Runs on your own server.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="wrap stage-in">
+        <figure class="app-shot">
+          <img src="assets/app-map.webp" width="1600" height="1000" fetchpriority="high" decoding="async" alt="The Orgram web app showing the Map as a 3D sphere of spaces, facts and files. One fact, 'Staging resets every Sunday at 02:00 IST', is selected and its side panel lists the owner, the source runbook.md, the approver and who may see it.">
+        </figure>
+
+        <figure class="fact-card" aria-labelledby="spec-cap">
+          <div class="fc-top">
+            <p class="mono">Fact · Client A delivery</p>
+            <span class="chip chip-ok"><svg aria-hidden="true"><use href="#i-seal"/></svg>Approved</span>
+          </div>
+          <p class="fc-sentence">Change requests over 3 days of effort need written sign-off from Client A.</p>
+          <dl class="ledger">
+            <div><dt><span class="key-n" aria-hidden="true">1</span>Owner</dt><dd><span class="av" aria-hidden="true">P</span>Priya</dd></div>
+            <div><dt><span class="key-n" aria-hidden="true">2</span>Source</dt><dd><svg aria-hidden="true"><use href="#i-source"/></svg>Signed SOW v2, section 4.2</dd></div>
+            <div><dt><span class="key-n" aria-hidden="true">3</span>Approved by</dt><dd><svg class="seal" aria-hidden="true"><use href="#i-seal"/></svg>Arjun, space lead</dd></div>
+            <div><dt><span class="key-n" aria-hidden="true">4</span>Visible to</dt><dd><svg aria-hidden="true"><use href="#i-eye"/></svg>Team, Client A, AI tools</dd></div>
+          </dl>
+          <figcaption id="spec-cap" class="sr-only">An example fact from Orgram with its owner, source, approver and who may see it.</figcaption>
+        </figure>
+      </div>
+
+      <div class="wrap">
+        <ol class="key" aria-label="The four parts of every fact">
+          <li><span class="key-n" aria-hidden="true">1</span><span><b>Owner</b>A person stands behind it.</span></li>
+          <li><span class="key-n" aria-hidden="true">2</span><span><b>Source</b>You can check where it came from.</span></li>
+          <li><span class="key-n" aria-hidden="true">3</span><span><b>Approved by</b>A human lead signed it off. AI never does.</span></li>
+          <li><span class="key-n" aria-hidden="true">4</span><span><b>Visible to</b>Checked before anyone, or any AI tool, reads it.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 Problem -->
+  <section class="sec" aria-labelledby="p-h">
+    <div class="wrap">
+      <header class="sec-head rv">
+        <p class="eyebrow"><b>01</b>The problem</p>
+        <h2 id="p-h" class="h2">AI tools now read company knowledge. Most of it has no owner.</h2>
+      </header>
+      <div class="trio rv">
+        <div><h3 class="h3">It is scattered.</h3><p>Decisions live in chats, documents and people's heads. When someone moves on, the detail leaves with them.</p></div>
+        <div><h3 class="h3">AI starts from nothing.</h3><p>Each assistant answers from whatever it is handed that day, current or not, approved or not.</p></div>
+        <div><h3 class="h3">It crosses lines.</h3><p>An assistant with broad access can repeat one client's details in another client's work, or show a team what was meant for leads.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 How it works -->
+  <section class="sec" id="how" aria-labelledby="h-h">
+    <div class="wrap">
+      <header class="sec-head rv">
+        <p class="eyebrow"><b>02</b>How it works</p>
+        <h2 id="h-h" class="h2">Propose. Approve. Use.</h2>
+        <p class="lede">Knowledge becomes company knowledge only when a person with the right role says so.</p>
+      </header>
+      <ol class="steps rv">
+        <li class="step">
+          <span class="step-n" aria-hidden="true">1</span>
+          <h3 class="h3">Someone proposes a fact.</h3>
+          <p>A person or an AI tool proposes it, with the source attached. Until it is approved, only the proposer and the space's leads can see it.</p>
+          <div class="mini" aria-hidden="true">
+            <p class="mini-s">Build failures on Client A are usually an expired test certificate.</p>
+            <div class="meta"><span class="chip chip-wait"><svg><use href="#i-pending"/></svg>Proposed</span><span><svg><use href="#i-chip"/></svg>AI assistant</span><span><svg><use href="#i-source"/></svg>Incident chat</span></div>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-n" aria-hidden="true">2</span>
+          <h3 class="h3">A human approves it.</h3>
+          <p>A lead of that space approves or rejects it. AI tools can propose. They can never approve, and no setting changes that.</p>
+          <div class="mini" aria-hidden="true">
+            <p class="mini-s">Build failures on Client A are usually an expired test certificate.</p>
+            <div class="meta"><span class="chip chip-ok"><svg><use href="#i-seal"/></svg>Approved</span><span><span class="av">P</span>Priya, lead</span></div>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-n" aria-hidden="true">3</span>
+          <h3 class="h3">People and AI tools use it.</h3>
+          <p>People find it in search and on the Map. AI tools get it over MCP. Each reader gets only what they may see, and every read is logged.</p>
+          <div class="mini" aria-hidden="true">
+            <div class="meta"><span><svg><use href="#i-person"/></svg>Team</span><span><svg><use href="#i-building"/></svg>Client A guest</span><span><svg><use href="#i-chip"/></svg>AI tools</span></div>
+            <div class="meta"><span><svg><use href="#i-log"/></svg>Each read written to the log</span></div>
+          </div>
+        </li>
+      </ol>
+      <p class="note rv"><b>Summaries follow their sources.</b> A summary is never visible to more people than the facts it was written from, and it stays marked "AI-written, not approved" until a lead approves it.</p>
+    </div>
+  </section>
+
+  <!-- 03 Who sees what -->
+  <section class="band" aria-labelledby="v-h">
+    <div class="sec">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <p class="eyebrow"><b>03</b>Who sees what</p>
+          <h2 id="v-h" class="h2">One question. Three readers. Three answers.</h2>
+          <p class="lede">The same permission check runs for a person on screen, a client with a link and an AI tool over MCP. Choose a reader.</p>
+        </header>
+
+        <div class="viewers rv">
+          <div class="v-side">
+            <div class="ask">
+              <span class="mono">The question</span>
+              <p>What should I know before Sunday's release for Client A?</p>
+            </div>
+            <fieldset>
+              <legend class="mono">Asked by</legend>
+              <div class="seg">
+                <label><input type="radio" name="viewer" value="head" checked><span class="v-ic" aria-hidden="true"><svg><use href="#i-person"/></svg></span><span class="v-t"><b>Delivery head</b><small>Priya, lead of Client A delivery</small></span></label>
+                <label><input type="radio" name="viewer" value="guest"><span class="v-ic" aria-hidden="true"><svg><use href="#i-building"/></svg></span><span class="v-t"><b>Client guest</b><small>Client A, with a read-only link</small></span></label>
+                <label><input type="radio" name="viewer" value="ai"><span class="v-ic" aria-hidden="true"><svg><use href="#i-chip"/></svg></span><span class="v-t"><b>AI assistant</b><small>Acting for Rahul, a team member</small></span></label>
+              </div>
+            </fieldset>
+            <p class="v-note" id="v-note">Sees approved facts in her spaces and the proposals waiting for her approval.</p>
+          </div>
+
+          <div class="answer">
+            <div class="answer-head">
+              <span class="mono">Example data</span>
+              <span class="count" id="v-count" aria-live="polite">Returned <b>5</b> of 5 facts</span>
+            </div>
+            <ol class="a-list" id="v-list">
+              <li class="a-item" data-see="head guest ai">
+                <p class="a-s">Staging resets every Sunday at 02:00. Avoid Sunday morning demos.</p>
+                <div class="meta"><span><span class="av" aria-hidden="true">R</span>Rahul</span><span><svg aria-hidden="true"><use href="#i-source"/></svg>runbook.md</span><span><svg class="seal" aria-hidden="true"><use href="#i-seal"/></svg>Approved by Priya</span><span><svg aria-hidden="true"><use href="#i-eye"/></svg>Team, Client A, AI tools</span></div>
+              </li>
+              <li class="a-item" data-see="head guest ai">
+                <p class="a-s">Change requests over 3 days of effort need written sign-off from Client A.</p>
+                <div class="meta"><span><span class="av" aria-hidden="true">P</span>Priya</span><span><svg aria-hidden="true"><use href="#i-source"/></svg>Signed SOW v2, section 4.2</span><span><svg class="seal" aria-hidden="true"><use href="#i-seal"/></svg>Approved by Arjun</span><span><svg aria-hidden="true"><use href="#i-eye"/></svg>Team, Client A, AI tools</span></div>
+              </li>
+              <li class="a-item" data-see="head ai">
+                <p class="a-s">Production credentials live in the team vault, never in this space.</p>
+                <div class="meta"><span><span class="av" aria-hidden="true">R</span>Rahul</span><span><svg aria-hidden="true"><use href="#i-source"/></svg>Security policy v3</span><span><svg class="seal" aria-hidden="true"><use href="#i-seal"/></svg>Approved by Arjun</span><span><svg aria-hidden="true"><use href="#i-eye"/></svg>Team, AI tools</span></div>
+              </li>
+              <li class="a-item" data-see="head">
+                <p class="a-s">Client A's renewal conversation starts in April.</p>
+                <div class="meta"><span><span class="av" aria-hidden="true">A</span>Arjun</span><span><svg aria-hidden="true"><use href="#i-source"/></svg>Account review</span><span><svg class="seal" aria-hidden="true"><use href="#i-seal"/></svg>Approved by Meera</span><span class="chip chip-lock"><svg aria-hidden="true"><use href="#i-lock"/></svg>Leads only</span></div>
+              </li>
+              <li class="a-item" data-see="head">
+                <p class="a-s">Build failures on Client A are usually an expired test certificate.</p>
+                <div class="meta"><span class="chip chip-wait"><svg aria-hidden="true"><use href="#i-pending"/></svg>Proposed, waiting for a lead</span><span><svg aria-hidden="true"><use href="#i-chip"/></svg>Rahul's AI assistant</span><span><svg aria-hidden="true"><use href="#i-source"/></svg>Incident chat</span></div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Spaces, hierarchy, guests -->
+  <section class="sec" aria-labelledby="s-h">
+    <div class="wrap">
+      <header class="sec-head rv">
+        <p class="eyebrow"><b>04</b>Spaces, managers, guests</p>
+        <h2 id="s-h" class="h2">Shaped like your company. Strict at every edge.</h2>
+      </header>
+      <div class="shape">
+        <figure class="org rv">
+          <svg viewBox="0 0 520 380" role="img" aria-labelledby="org-t org-d">
+            <title id="org-t">Hierarchy sharing</title>
+            <desc id="org-d">Meera, the CTO, can read down to Priya and Rahul, and to Arjun and Dev. Priya cannot read sideways into Arjun's team. A restricted fact in Priya's team stays hidden from Meera.</desc>
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#C8102E"/></marker>
+            </defs>
+            <path d="M260 84 C260 120 140 120 140 160" fill="none" stroke="#C8102E" stroke-width="2" marker-end="url(#ah)"/>
+            <path d="M260 84 C260 120 380 120 380 160" fill="none" stroke="#C8102E" stroke-width="2" marker-end="url(#ah)"/>
+            <path d="M140 214 L140 258" fill="none" stroke="#C8102E" stroke-width="2" marker-end="url(#ah)"/>
+            <path d="M380 214 L380 258" fill="none" stroke="#C8102E" stroke-width="2" marker-end="url(#ah)"/>
+            <path d="M206 187 L314 187" fill="none" stroke="#B5AEA6" stroke-width="2" stroke-dasharray="5 5"/>
+            <circle cx="260" cy="187" r="13" fill="#fff" stroke="#B5AEA6" stroke-width="1.5"/>
+            <path d="M255 182l10 10M265 182l-10 10" stroke="#47423D" stroke-width="1.8" stroke-linecap="round"/>
+            <text x="260" y="222" text-anchor="middle" font-size="12.5" fill="#5E5852">never sideways</text>
+            <g><rect x="180" y="30" width="160" height="54" rx="12" fill="#fff" stroke="#1A1715" stroke-width="1.5"/>
+              <text x="260" y="53" text-anchor="middle" font-size="15" font-weight="600" fill="#1A1715">Meera</text>
+              <text x="260" y="72" text-anchor="middle" font-size="12.5" fill="#5E5852">CTO</text></g>
+            <g><rect x="74" y="160" width="132" height="54" rx="12" fill="#fff" stroke="#B5AEA6" stroke-width="1.5"/>
+              <text x="140" y="183" text-anchor="middle" font-size="15" font-weight="600" fill="#1A1715">Priya</text>
+              <text x="140" y="202" text-anchor="middle" font-size="12.5" fill="#5E5852">Client A delivery</text></g>
+            <g><rect x="314" y="160" width="132" height="54" rx="12" fill="#fff" stroke="#B5AEA6" stroke-width="1.5"/>
+              <text x="380" y="183" text-anchor="middle" font-size="15" font-weight="600" fill="#1A1715">Arjun</text>
+              <text x="380" y="202" text-anchor="middle" font-size="12.5" fill="#5E5852">Security audits</text></g>
+            <g><rect x="74" y="262" width="132" height="44" rx="12" fill="#fff" stroke="#B5AEA6" stroke-width="1.5"/>
+              <text x="140" y="289" text-anchor="middle" font-size="15" font-weight="600" fill="#1A1715">Rahul</text></g>
+            <g><rect x="314" y="262" width="132" height="44" rx="12" fill="#fff" stroke="#B5AEA6" stroke-width="1.5"/>
+              <text x="380" y="289" text-anchor="middle" font-size="15" font-weight="600" fill="#1A1715">Dev</text></g>
+            <g><rect x="40" y="326" width="330" height="36" rx="18" fill="#FDF1F2" stroke="#F2CDD3"/>
+              <rect x="57" y="339" width="11" height="9" rx="2" fill="none" stroke="#A30D25" stroke-width="1.4"/>
+              <path d="M59.5 339v-2.5a3 3 0 0 1 6 0V339" fill="none" stroke="#A30D25" stroke-width="1.4"/>
+              <text x="77" y="349" font-size="12.5" fill="#A30D25">Restricted fact in Priya's team: hidden from Meera</text></g>
+          </svg>
+          <figcaption class="org-cap">
+            <span><i aria-hidden="true"></i>Managers read down, any depth</span>
+            <span><i class="no" aria-hidden="true"></i>Never sideways or upwards</span>
+          </figcaption>
+        </figure>
+
+        <div class="claims rv">
+          <div class="claim">
+            <span class="mono">A</span>
+            <h3 class="h3">Spaces that nest.</h3>
+            <p>Company, team and person spaces sit inside each other the way your firm does. Rearranging them never changes who can see what.</p>
+          </div>
+          <div class="claim">
+            <span class="mono">B</span>
+            <h3 class="h3">Managers see down, not across.</h3>
+            <p>Switch hierarchy sharing on and a manager can read the approved facts the people below them can read. Never sideways, never upwards. Facts marked restricted stay hidden, even from managers.</p>
+          </div>
+          <div class="claim">
+            <span class="mono">C</span>
+            <h3 class="h3">Guests with an end date.</h3>
+            <p>Share one fact or one space with a client or an auditor. The link is read-only, expires after 1 to 90 days, and you can withdraw it at any time.</p>
+            <div class="share" aria-hidden="true">
+              <div class="share-top"><svg><use href="#i-source"/></svg>Client A: release facts</div>
+              <div class="share-meta"><span class="chip chip-lock"><svg><use href="#i-eye"/></svg>Read-only</span><span class="chip chip-lock"><svg><use href="#i-clock"/></svg>Expires in 14 days</span><span class="chip chip-ok">Withdraw</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 AI tools -->
+  <section class="sec" aria-labelledby="m-h">
+    <div class="wrap">
+      <div class="mcp">
+        <div>
+          <header class="sec-head rv">
+            <p class="eyebrow"><b>05</b>AI tools</p>
+            <h2 id="m-h" class="h2">Give your AI tools the approved facts, and nothing else.</h2>
+            <p class="lede">Orgram connects over MCP. Each AI tool gets a token tied to one person and sees exactly what that person sees, approved facts only.</p>
+          </header>
+          <ul class="ticks rv">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Context packs.</b> Ask about a topic and get the best facts for it, each with its provenance, inside a token budget.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Secrets stay out.</b> Keys and tokens are redacted from what AI tools see, and refused when someone tries to save them.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Read and propose, nothing more.</b> An AI token can never approve or share.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Logged by channel.</b> Reads over MCP appear in the log next to reads on screen.</span></li>
+          </ul>
+        </div>
+        <div class="term rv" role="figure" aria-label="Example: an AI tool asks Orgram for a context pack over MCP and gets three approved facts with their owner, source and approver.">
+          <div class="term-bar"><span class="dotrow" aria-hidden="true"><i></i><i></i><i></i></span><span>MCP · acting for Rahul</span></div>
+<pre><code><span class="c">// the AI tool asks for a context pack</span>
+<span class="k">pack</span>  topic <span class="s">"Client A release"</span>  budget <span class="s">1500</span>
+
+<span class="c">// approved facts Rahul may read</span>
+<span class="n">1</span>  Staging resets every Sunday at 02:00.
+   <span class="c">owner</span> Rahul  <span class="c">source</span> runbook.md  <span class="c">approved</span> Priya
+<span class="n">2</span>  Change requests over 3 days need sign-off.
+   <span class="c">owner</span> Priya  <span class="c">source</span> SOW v2 4.2  <span class="c">approved</span> Arjun
+<span class="n">3</span>  Production credentials live in the vault.
+   <span class="c">owner</span> Rahul  <span class="c">source</span> Security policy v3
+
+<span class="c">// not returned: proposals, other spaces</span>
+<span class="c">// keys in any text come back as</span> <span class="r">[REDACTED]</span></code></pre>
+          <div class="tools">
+            <div><code>search</code><span>What you may read</span></div>
+            <div><code>read</code><span>One fact by id</span></div>
+            <div><code>pack</code><span>Best facts for a topic</span></div>
+            <div><code>list_spaces</code><span>Spaces you can see</span></div>
+            <div><code>summary</code><span>Only if every source is readable</span></div>
+            <div><code>propose</code><span>Waits for a human</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Search and Map -->
+  <section class="sec" aria-labelledby="map-h">
+    <div class="wrap">
+      <div class="find">
+        <div class="find-copy">
+          <header class="sec-head rv">
+            <p class="eyebrow"><b>06</b>Search and the Map</p>
+            <h2 id="map-h" class="h2">Find any fact with one key.</h2>
+            <p class="lede">Press <kbd class="kbd">/</kbd> or <kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd> anywhere. The answer is the fact itself, with its owner and approver beside it.</p>
+          </header>
+          <dl class="pairs rv">
+            <div><dt class="h3">The Map</dt><dd>A 3D sphere, a flat web or a plain list of how spaces, facts and files connect. The list works with a keyboard and a screen reader.</dd></div>
+            <div><dt class="h3">Same rules everywhere</dt><dd>Search and the Map use the same permission check as every read. A hidden fact never shows up as a node, a line or a count.</dd></div>
+          </dl>
+        </div>
+        <figure class="shot rv">
+          <img src="assets/app-search.webp" width="1130" height="699" decoding="async" alt="Quick search for sign-off, searching as Priya. Three facts come back, each with its owner, source, approver and space.">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 Proof -->
+  <section class="sec" aria-labelledby="sec-h">
+    <div class="wrap">
+      <header class="sec-head rv">
+        <p class="eyebrow"><b>07</b>Tested, not promised</p>
+        <h2 id="sec-h" class="h2">We tried to break the permissions before you could.</h2>
+      </header>
+      <div class="proof rv">
+        <div><span class="num red">130+</span><p>Automated permission and API tests, all passing.</p></div>
+        <div><span class="num">1</span><p>Function decides every read. Deny by default.</p></div>
+        <div><span class="num">0</span><p>Ways for an AI token to approve or share.</p></div>
+      </div>
+      <div class="proof-foot rv">
+        <ul class="cats" aria-label="What the tests attack">
+          <li>cross-company</li><li>cross-team</li><li>guests</li><li>expiry</li><li>revocation</li><li>AI limits</li><li>approval rules</li><li>hierarchy</li><li>secrets</li>
+        </ul>
+        <a class="arrow-link" href="security.html">Read the security model <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 FAQ -->
+  <section class="sec" aria-labelledby="f-h">
+    <div class="wrap faq-wrap">
+      <header class="sec-head rv">
+        <p class="eyebrow"><b>08</b>Questions</p>
+        <h2 id="f-h" class="h2">What founders and CTOs ask first.</h2>
+      </header>
+      <div class="faq rv">
+        <details>
+          <summary>Where does our data live?<span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p>On your own server. Every read of your data, allowed or denied, is written to a log that your owners and admins can read.</p></div>
+        </details>
+        <details>
+          <summary>Can an AI tool approve or change company knowledge?<span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p>No. An AI tool reads what its person may read, approved facts only, and it can propose a fact. Only a human lead of that space approves. AI tokens cannot approve or share at all.</p></div>
+        </details>
+        <details>
+          <summary>What happens when a link is withdrawn or a token revoked?<span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p>Access stops on the next request. A disabled person, a revoked token or a withdrawn guest link cuts off sessions that are already open, not only new ones.</p></div>
+        </details>
+        <details>
+          <summary>Which AI tools work with it?<span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p>Any tool that speaks MCP. Each connection gets its own token, tied to one person.</p></div>
+        </details>
+        <details>
+          <summary>Is it end-to-end encrypted? Is it certified?<span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p>No, not yet, for either. We would rather say so plainly. The security page lists what is built and what is not.</p><p><a class="link" href="security.html#not-built">What is not built yet</a></p></div>
+        </details>
+        <details>
+          <summary>How do we start?<span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p>With a paid two-week pilot for one team. It is quoted per company after a first call.</p><p><a class="link" href="pilot.html">How the pilot works</a></p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="closer" aria-labelledby="c-h">
+    <svg class="closer-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.25" fill="none" stroke="#fff" stroke-width=".22"/><circle cx="17.25" cy="6.75" r="1.3" fill="#fff"/></svg>
+    <div class="wrap closer-in">
+      <div>
+        <h2 id="c-h" class="display">Put a name on every fact.</h2>
+        <p>Start with one team for two weeks. Tell us how your teams work today and what your AI tools must never see. We will tell you plainly whether Orgram fits.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-white" href="mailto:hello@branchhq.online?subject=Orgram%20pilot">Email us about a pilot <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-outline-white" href="pilot.html">See the pilot</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <a class="brand" href="./" aria-label="Orgram home"><svg aria-hidden="true"><use href="#i-mark"/></svg><span>Orgram</span></a>
+        <p>Shared company knowledge for people and their AI tools.</p>
+      </div>
+      <nav aria-label="Footer"><p class="mono">Product</p><ul><li><a href="./#how">How it works</a></li><li><a href="security.html">Security</a></li><li><a href="pilot.html">Pilot</a></li></ul></nav>
+      <div><p class="mono">Contact</p><ul><li><a href="mailto:hello@branchhq.online?subject=Orgram">hello@branchhq.online</a></li></ul></div>
+    </div>
+    <div class="foot-base"><a href="https://branchhq.online">Orgram, a Branch HQ product</a><span>© 2026 Branch HQ</span></div>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
