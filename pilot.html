@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <title>Pilot: two weeks of Orgram with one team</title>
 <meta name="description" content="A paid two-week pilot of Orgram with one of your teams and the AI tools it already uses. How it runs, what you get and what we need.">
 <link rel="canonical" href="https://orgram.branchhq.online/pilot.html">
@@ -16,11 +16,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#0C0A09">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -28,58 +29,75 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="i-mark" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#C8102E"/><circle cx="12" cy="12" r="5.25" fill="none" stroke="#fff" stroke-width="2.25"/><circle cx="17.25" cy="6.75" r="1.75" fill="#fff"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h11.5M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-seal" viewBox="0 0 20 20"><path d="M10 2.25l1.9 1.4 2.35-.05.7 2.25 1.9 1.4-.75 2.25.75 2.25-1.9 1.4-.7 2.25-2.35-.05L10 17.75l-1.9-1.4-2.35.05-.7-2.25-1.9-1.4.75-2.25-.75-2.25 1.9-1.4.7-2.25 2.35.05z" fill="currentColor"/><path d="m7.25 10 1.9 1.9 3.6-3.8" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-pending" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.4 2.4"/></symbol>
-    <symbol id="i-source" viewBox="0 0 20 20"><path d="M8.5 11.5a3 3 0 0 0 4.25 0l2.5-2.5a3 3 0 0 0-4.25-4.25l-.75.75M11.5 8.5a3 3 0 0 0-4.25 0l-2.5 2.5a3 3 0 0 0 4.25 4.25l.75-.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 20 20"><path d="M2 10s3-5.25 8-5.25S18 10 18 10s-3 5.25-8 5.25S2 10 2 10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.25" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 20 20"><rect x="4.25" y="8.75" width="11.5" height="8" rx="1.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.75 8.75V6.5a3.25 3.25 0 0 1 6.5 0v2.25" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="i-log" viewBox="0 0 20 20"><path d="M5 3.5h10a.75.75 0 0 1 .75.75v11.5a.75.75 0 0 1-.75.75H5a.75.75 0 0 1-.75-.75V4.25A.75.75 0 0 1 5 3.5zM7.5 7.5h5M7.5 10.5h5M7.5 13.5h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-    <symbol id="i-person" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 16.5c.5-3 2.7-4.75 5.5-4.75s5 1.75 5.5 4.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-    <symbol id="i-building" viewBox="0 0 20 20"><path d="M4 16.5V4.5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v12M12 8h3a1 1 0 0 1 1 1v7.5M2.75 16.5h14.5M7 7h2M7 10h2M7 13h2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-    <symbol id="i-chip" viewBox="0 0 20 20"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3v2.5M12 3v2.5M8 14.5V17M12 14.5V17M3 8h2.5M3 12h2.5M14.5 8H17M14.5 12H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-    <symbol id="i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v4l2.75 1.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-    <symbol id="i-server" viewBox="0 0 20 20"><rect x="3.5" y="3.5" width="13" height="5.5" rx="1.25" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3.5" y="11" width="13" height="5.5" rx="1.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 6.25h.01M6.5 13.75h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h11.5M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 20 20"><path d="M3.5 6.5h13M3.5 13.5h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
   </defs>
 </svg>
 
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-head">
+<header class="site-head head-night">
   <div class="wrap head-in">
     <a class="brand" href="./" aria-label="Orgram home"><svg aria-hidden="true"><use href="#i-mark"/></svg><span>Orgram</span></a>
     <nav class="nav" aria-label="Main">
-      <a class="hide-sm" href="./#how">How it works</a>
-      <a class="hide-xs" href="security.html">Security</a>
-      <a class="hide-sm" href="pilot.html" aria-current="page">Pilot</a>
-      <a class="btn btn-primary btn-sm" href="mailto:hello@branchhq.online?subject=Orgram%20pilot">Request a pilot</a>
+      <a href="./#life">How it works</a>
+      <a href="./#demo">Try it</a>
+      <a href="security.html">Security</a>
+      <a href="./#faq">Questions</a>
+      <a href="pricing.html">Pricing</a>
+      <a class="btn btn-primary btn-head" href="pilot.html" aria-current="page">Start a pilot</a>
     </nav>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-menu">
+      <svg aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span>
+    </button>
   </div>
 </header>
 
+<div class="site-menu" id="site-menu" data-surface="night" aria-hidden="true">
+  <div class="site-menu-head wrap">
+    <a class="brand" href="./" aria-label="Orgram home"><svg aria-hidden="true"><use href="#i-mark"/></svg><span>Orgram</span></a>
+    <button type="button" class="menu-close" id="menu-close" aria-label="Close menu"><svg aria-hidden="true"><use href="#i-close"/></svg><span>Close</span></button>
+  </div>
+  <nav class="site-menu-nav wrap" aria-label="Mobile navigation">
+    <a href="./#life" style="--mi:0">How it works</a>
+    <a href="./#demo" style="--mi:1">Try it</a>
+    <a href="security.html" style="--mi:2">Security</a>
+    <a href="./#faq" style="--mi:3">Questions</a>
+    <a href="pricing.html" style="--mi:4">Pricing</a>
+  </nav>
+  <div class="site-menu-foot wrap">
+    <a class="btn btn-primary btn-full" href="pilot.html">Start a pilot <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</div>
+
 <main id="main" tabindex="-1">
-  <section class="page-hero" aria-labelledby="hero-h">
-    <div class="wrap page-hero-in">
-      <div>
-      <p class="eyebrow"><span class="pip" aria-hidden="true"></span>Pilot</p>
-      <h1 id="hero-h" class="display">Two weeks. One team.<br> A clear answer<span class="stop">.</span></h1>
-      <p class="lede">A paid pilot with your own people and your own AI tools, to find out whether approved, permissioned knowledge changes what your AI answers.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:hello@branchhq.online?subject=Orgram%20pilot">Request a pilot <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-ghost" href="security.html">Security model</a>
+  <section class="page-hero pilot-hero" data-surface="night" aria-labelledby="hero-h">
+    <div class="wrap page-hero-in pilot-hero-in">
+      <div class="pilot-hero-text">
+        <p class="eyebrow"><span class="pip" aria-hidden="true"></span>Pilot</p>
+        <h1 id="hero-h" class="h2">Two weeks. One <em>team</em>. A clear answer<span class="stop">.</span></h1>
+        <p class="lede">Two weeks with one team. Paid, quoted after a first call. We run Orgram with your own people and your own AI tools to see whether approved, permissioned knowledge changes what your AI answers.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary magnetic" href="mailto:orgram@branchhq.online?subject=Orgram%20pilot">Start a pilot <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost-night" href="security.html">Security model</a>
+        </div>
       </div>
+      <div class="pilot-hero-right">
+        <div class="pilot-seal-slot" aria-hidden="true">
+          <span class="seal-shadow"></span>
+          <canvas id="pilot-seal" width="200" height="200" aria-hidden="true"></canvas>
+        </div>
+        <aside class="glance" aria-label="The pilot at a glance">
+          <p class="mono">The pilot at a glance</p>
+          <dl>
+            <div><dt>Length</dt><dd>2 weeks</dd></div>
+            <div><dt>Scope</dt><dd>One team</dd></div>
+            <div><dt>Runs on</dt><dd>Your own server</dd></div>
+            <div><dt>Cost</dt><dd>Paid, quoted after a first call</dd></div>
+          </dl>
+        </aside>
       </div>
-      <aside class="glance" aria-label="The pilot at a glance">
-        <p class="mono">The pilot at a glance</p>
-        <dl>
-          <div><dt>Length</dt><dd>2 weeks</dd></div>
-          <div><dt>Scope</dt><dd>One team</dd></div>
-          <div><dt>Runs on</dt><dd>Your own server</dd></div>
-          <div><dt>Cost</dt><dd>Paid, quoted after a first call</dd></div>
-        </dl>
-      </aside>
     </div>
   </section>
 
@@ -92,43 +110,41 @@
       <ol class="timeline rv">
         <li class="tl"><span class="mono">Before</span><div><h3>A first call.</h3><p>We learn how the team works, what your AI tools are used for, and what must never leak. We agree the server it runs on, then send a quote for the pilot.</p></div></li>
         <li class="tl"><span class="mono">Days 1 to 3</span><div><h3>Connect one team.</h3><p>We set up the team's spaces and roles with you.</p><ul><li>People join with their own access, and a lead who approves.</li><li>The AI tools the team already uses connect over MCP, one token per person.</li></ul></div></li>
-        <li class="tl"><span class="mono">Week 1</span><div><h3>Bring in what matters.</h3><p>Add a few documents the team relies on. People and AI tools propose facts from them, each with its source. The lead approves what is right.</p></div></li>
+        <li class="tl"><span class="mono">Week 1</span><div><h3>Bring in what matters.</h3><p>Add a few documents the team relies on. People and AI tools propose facts from them, each with its source. By default an AI tool only proposes, and a person approves. You can choose to trust one of your own AI tools: what it saves to your personal notes goes live at once, is marked "not checked by a person", and can be undone. A team space allows this only if its lead switches it on. Restricted and pinned facts are never changed automatically. An AI can never share, invite or change who may see something.</p></div></li>
         <li class="tl"><span class="mono">Week 2</span><div><h3>Measure what the AI answers differently.</h3><p>We agree a short list of real questions your team asks. We put them to your AI tools with and without Orgram connected, and go through the answers with you: what improved, what was missing, and what should never have been said.</p></div></li>
         <li class="tl"><span class="mono">End</span><div><h3>You decide.</h3><p>Continue, change the scope, or stop. Owners and admins can read the full log of every read during the pilot.</p></div></li>
       </ol>
     </div>
   </section>
 
-  <section class="band" aria-labelledby="g-h">
-    <div class="sec">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <p class="eyebrow"><b>02</b>Both sides</p>
-          <h2 id="g-h" class="h2">What you get, and what we need.</h2>
-        </header>
-        <div class="lists rv">
-          <div>
-            <span class="mono">You get</span>
-            <h3>A working Orgram for one team.</h3>
-            <ul>
-              <li>Spaces and roles set up for that team, on your own server.</li>
-              <li>Your AI tools connected over MCP, each seeing only what its person may see.</li>
-              <li>Approved facts with an owner, a source and an approver.</li>
-              <li>A side-by-side look at AI answers with and without Orgram.</li>
-              <li>The read log: every read, allowed or denied.</li>
-            </ul>
-          </div>
-          <div>
-            <span class="mono">We need</span>
-            <h3>A small, real team.</h3>
-            <ul>
-              <li>One lead who can approve facts for the team.</li>
-              <li>A few people from that team, and the AI tools they already use.</li>
-              <li>A few documents to start from.</li>
-              <li>A list of questions the team asks often.</li>
-              <li>A first call and a closing review.</li>
-            </ul>
-          </div>
+  <section class="sec band-vellum" aria-labelledby="g-h">
+    <div class="wrap">
+      <header class="sec-head rv">
+        <p class="eyebrow"><b>02</b>Both sides</p>
+        <h2 id="g-h" class="h2">What you get, and what we need.</h2>
+      </header>
+      <div class="lists rv">
+        <div>
+          <span class="mono">You get</span>
+          <h3>A working Orgram for one team.</h3>
+          <ul>
+            <li>Spaces and roles set up for that team, on your own server.</li>
+            <li>Your AI tools connected over MCP, each seeing only what its person may see.</li>
+            <li>Approved facts with an owner, a source and an approver.</li>
+            <li>A side-by-side look at AI answers with and without Orgram.</li>
+            <li>The read log: every read, allowed or denied.</li>
+          </ul>
+        </div>
+        <div>
+          <span class="mono">We need</span>
+          <h3>A small, real team.</h3>
+          <ul>
+            <li>One lead who can approve facts for the team.</li>
+            <li>A few people from that team, and the AI tools they already use.</li>
+            <li>A few documents to start from.</li>
+            <li>A list of questions the team asks often.</li>
+            <li>A first call and a closing review.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -139,7 +155,7 @@
       <header class="sec-head rv">
         <p class="eyebrow"><b>03</b>Request</p>
         <h2 id="e-h" class="h2">Write to us. A short email is enough.</h2>
-        <p class="lede">The pilot is paid and quoted per company after the first call. This site has no form, no cookies and no trackers.</p>
+        <p class="lede">The pilot is paid and quoted per company after the first call. This site has no cookies and no trackers.</p>
       </header>
       <div class="email-box rv">
         <div>
@@ -151,26 +167,37 @@
             <li>The one thing your AI tools must never see.</li>
           </ol>
         </div>
-        <a class="btn btn-primary" href="mailto:hello@branchhq.online?subject=Orgram%20pilot">Email hello@branchhq.online <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-primary magnetic" href="mailto:orgram@branchhq.online?subject=Orgram%20pilot">Email orgram@branchhq.online <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="site-foot">
+<footer class="site-foot" data-surface="night">
   <div class="wrap">
     <div class="foot-in">
       <div>
         <a class="brand" href="./" aria-label="Orgram home"><svg aria-hidden="true"><use href="#i-mark"/></svg><span>Orgram</span></a>
         <p>Shared company knowledge for people and their AI tools.</p>
       </div>
-      <nav aria-label="Footer"><p class="mono">Product</p><ul><li><a href="./#how">How it works</a></li><li><a href="security.html">Security</a></li><li><a href="pilot.html">Pilot</a></li></ul></nav>
-      <div><p class="mono">Contact</p><ul><li><a href="mailto:hello@branchhq.online?subject=Orgram">hello@branchhq.online</a></li></ul></div>
+      <nav aria-label="Footer"><p class="mono">Product</p><ul><li><a href="./#life">How it works</a></li><li><a href="./#demo">Try it</a></li><li><a href="security.html">Security</a></li><li><a href="./#faq">Questions</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="pilot.html">Start a pilot</a></li></ul></nav>
+      <div><p class="mono">Contact</p><ul><li><a href="mailto:orgram@branchhq.online?subject=Orgram">orgram@branchhq.online</a></li></ul></div>
     </div>
-    <div class="foot-base"><a href="https://branchhq.online">Orgram, a Branch HQ product</a><span>© 2026 Branch HQ</span></div>
+    <div class="foot-base">
+      <a href="pilot.html">Orgram, a Branch HQ product</a>
+      <fieldset class="theme-switch" aria-label="Theme">
+        <label><input type="radio" name="theme" value="system" checked>System</label>
+        <label><input type="radio" name="theme" value="light">Light</label>
+        <label><input type="radio" name="theme" value="dark">Dark</label>
+      </fieldset>
+      <span>© 2026 Branch HQ</span>
+    </div>
   </div>
 </footer>
 
+<script src="seal.js" defer></script>
+<script src="orbital.js" defer></script>
+<script src="backdrop.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>
