@@ -6,7 +6,7 @@
   const ENDPOINT = "https://krnevrwutazkdnyxvjnl.supabase.co/rest/v1/orgram_waitlist";
   const KEY = "sb_publishable_53JbsTaRjIclB7cttWKpKg_MXu8sOSl"; // publishable, public by design
   const PLANS = ["free", "pro", "ultra"];
-  const MAIL = "orgram@branchhq.online";
+  const MAIL = "hello@orgram.online";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
   // Prices swap via CSS; tell screen readers what changed.
