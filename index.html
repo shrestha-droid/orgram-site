@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#0E1014">
+  <meta name="theme-color" content="#C8102E">
   <title>Orgram: one memory for your team and your AI tools</title>
   <meta name="description" content="Save a fact once and use it in Claude and ChatGPT. Every fact shows who owns it, where it came from and who approved it.">
   <link rel="canonical" href="https://orgram.online/">
@@ -23,53 +23,29 @@
   <meta name="twitter:image:alt" content="One memory for you, your team and your AI tools.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,300..600&display=swap">
-  <script src="currency.js?v=e8bea15"></script>
-  <script src="theme.js?v=e8bea15"></script>
-  <link rel="stylesheet" href="styles.css?v=e8bea15">
-  <script src="book.js?v=e8bea15" defer></script>
-  <script src="orbital.js?v=e8bea15" defer></script>
-  <script src="seal.js?v=e8bea15" defer></script>
-  <script src="app.js?v=e8bea15" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100..125,400..700&display=swap">
+  <script src="currency.js?v=376f6f0"></script>
+  <script src="theme.js?v=376f6f0"></script>
+  <link rel="stylesheet" href="home.css?v=376f6f0">
+  <script src="book.js?v=376f6f0" defer></script>
+  <script src="orbital.js?v=376f6f0" defer></script>
+  <script src="home.js?v=376f6f0" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://orgram.online/#org", "name": "Orgram", "url": "https://orgram.online/", "logo": "https://orgram.online/favicon.svg", "contactPoint": [{"@type": "ContactPoint", "contactType": "customer support", "email": "hello@orgram.online"}, {"@type": "ContactPoint", "contactType": "security", "email": "security@orgram.online"}]}, {"@type": "SoftwareApplication", "name": "Orgram", "url": "https://orgram.online/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "description": "Save a fact once and use it in Claude and ChatGPT. Every fact shows who owns it, where it came from and who approved it.", "publisher": {"@id": "https://orgram.online/#org"}, "featureList": ["Every fact shows who owns it, where it came from and who approved it", "AI tools see only what the person who connected them may see", "Every read is logged on the server"]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <symbol id="i-mark" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#C8102E"/><circle cx="12" cy="12" r="5.25" fill="none" stroke="#fff" stroke-width="2.25"/><circle cx="17.25" cy="6.75" r="1.75" fill="#fff"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h11.5M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-seal" viewBox="0 0 20 20"><path d="M10 2.25l1.9 1.4 2.35-.05.7 2.25 1.9 1.4-.75 2.25.75 2.25-1.9 1.4-.7 2.25-2.35-.05L10 17.75l-1.9-1.4-2.35.05-.7-2.25-1.9-1.4.75-2.25-.75-2.25 1.9-1.4.7-2.25 2.35.05z" fill="currentColor"/><path d="m7.25 10 1.9 1.9 3.6-3.8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-pending" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.4 2.4"/></symbol>
-    <symbol id="i-source" viewBox="0 0 20 20"><path d="M8.5 11.5a3 3 0 0 0 4.25 0l2.5-2.5a3 3 0 0 0-4.25-4.25l-.75.75M11.5 8.5a3 3 0 0 0-4.25 0l-2.5 2.5a3 3 0 0 0 4.25 4.25l.75-.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 20 20"><path d="M2 10s3-5.25 8-5.25S18 10 18 10s-3 5.25-8 5.25S2 10 2 10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.25" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 20 20"><rect x="4.25" y="8.75" width="11.5" height="8" rx="1.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.75 8.75V6.5a3.25 3.25 0 0 1 6.5 0v2.25" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="i-person" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 16.5c.5-3 2.7-4.75 5.5-4.75s5 1.75 5.5 4.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-    <symbol id="i-building" viewBox="0 0 20 20"><path d="M4 16.5V4.5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v12M12 8h3a1 1 0 0 1 1 1v7.5M2.75 16.5h14.5M7 7h2M7 10h2M7 13h2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-    <symbol id="i-chip" viewBox="0 0 20 20"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3v2.5M12 3v2.5M8 14.5V17M12 14.5V17M3 8h2.5M3 12h2.5M14.5 8H17M14.5 12H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 20 20"><path d="M3.5 6.5h13M3.5 13.5h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-    <symbol id="i-close" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-    <symbol id="i-search" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-  </defs>
-</svg>
-<header class="site-head head-night">
+<header class="head">
   <div class="wrap head-in">
-    <a class="brand" href="./" aria-label="Orgram home">
-      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="var(--scarlet)"/><circle cx="12" cy="12" r="5.25" fill="none" stroke="#fff" stroke-width="2.25"/><circle cx="17.25" cy="6.75" r="1.75" fill="#fff"/></svg>
-      <span class="brand-word">Orgram</span>
-    </a>
+    <a class="brand" href="./" aria-label="Orgram home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fff"/><circle cx="12" cy="12" r="5.25" fill="none" stroke="#C8102E" stroke-width="2.25"/><circle cx="17.25" cy="6.75" r="1.75" fill="#C8102E"/></svg>Orgram</a>
     <nav class="nav" aria-label="Main">
       <a href="./#how">How it works</a>
       <a href="pricing.html">Pricing</a>
       <a href="pilot.html">For companies</a>
     </nav>
     <div class="head-acts">
-      <a class="head-signin" href="https://app.orgram.online">Sign in</a>
-      <a class="btn btn-primary btn-sm" href="https://app.orgram.online">Start free</a>
-      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      </button>
+      <a class="signin" href="https://app.orgram.online">Sign in</a>
+      <a class="btn btn-white btn-sm" href="https://app.orgram.online">Start free</a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6.5h16M2 13.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
   </div>
   <div class="mobile-menu" id="mobile-menu" hidden>
@@ -77,233 +53,171 @@
       <a href="./#how">How it works</a>
       <a href="pricing.html">Pricing</a>
       <a href="pilot.html">For companies</a>
+      <a href="security.html">Security</a>
       <a href="https://app.orgram.online">Sign in</a>
-      <a class="btn btn-primary btn-full" href="https://app.orgram.online">Start free</a>
+      <a class="btn btn-white" data-book href="mailto:hello@orgram.online?subject=Book%20a%20call%20about%20Orgram">Book a call</a>
     </nav>
   </div>
 </header>
+
 <main id="main">
-  <section class="hero hero-clean" data-surface="night" aria-labelledby="hero-h">
-    <canvas class="hero-map" id="hero-orbital" aria-hidden="true"></canvas>
-    <div class="wrap hero-copy">
-      <h1 id="hero-h" class="display">One memory for you, your team and your AI tools.</h1>
-      <p class="lede">Save a fact once. Claude and ChatGPT can read it, and you always see who owns it, where it came from and who approved it.</p>
-      <div class="hero-acts">
-        <a class="btn btn-primary" href="https://app.orgram.online">Start free</a>
-        <a class="hero-link" data-book href="mailto:hello@orgram.online?subject=Book%20a%20call%20about%20Orgram">For companies: book a call</a>
+<section class="hero" aria-labelledby="h-t">
+  <canvas class="orbs" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-top">
+      <h1 class="big" id="h-t">One memory for you, your team and your AI tools.</h1>
+      <div class="hero-side">
+        <p class="lede">Save a fact once. Claude and ChatGPT can read it, and you always see who owns it, where it came from and who approved it.</p>
+        <div class="acts"><a class="btn btn-white" href="https://app.orgram.online">Start free</a><a class="btn btn-line" data-book href="mailto:hello@orgram.online?subject=Book%20a%20call%20about%20Orgram">Book a call</a></div>
+        <p class="fine">Free during the beta. Places are limited.</p>
       </div>
-      <p class="hero-note">Free during the beta. Places are limited. If it is full, you join the waitlist.</p>
     </div>
-  </section>
-  <figure class="hero-shot">
-    <picture>
-      <source media="(max-width: 700px)" srcset="assets/app-home-phone.webp" width="780" height="1560">
-      <img src="assets/app-home.webp" width="2880" height="1800" alt="The Orgram app showing a team's approved facts, each with its owner, source and approver.">
-    </picture>
-    <figcaption>The real app, with sample data.</figcaption>
-  </figure>
 
-  <section class="sec" id="how" aria-labelledby="how-h">
-    <div class="wrap">
-      <h2 id="how-h" class="h2">How a fact gets in.</h2>
-      <ol class="how-rows">
-        <li class="how-row"><h3>Someone saves it.</h3><p>You, a teammate or your AI tool writes one sentence and says where it came from.</p></li>
-        <li class="how-row"><h3>A person approves it.</h3><p>The lead of that space checks it. An AI tool can skip this step only where someone has chosen to trust it.</p></li>
-        <li class="how-row"><h3>The right people read it.</h3><p>Everyone else gets nothing. An AI tool sees only what the person who connected it may see.</p></li>
-      </ol>
-    </div>
-  </section>
+    <div class="stage" id="stage" data-state="wait" role="group" aria-label="Try it: approve a change and see what ChatGPT answers. Sample company, sample data.">
+      <section class="pane chat wire" aria-labelledby="p1">
+        <div class="pane-h"><h3 id="p1">Claude</h3><span>Noah is typing here</span></div>
+        <p class="msg msg-me a1">Client A just called. Launch moves to 21 March.</p>
+        <p class="msg msg-ai a2">I've proposed that in Orgram. Emma leads the space, so it waits for her.</p>
+        <p class="sent a3">Sent to Orgram <strong>Client A's launch is 21 March.</strong></p>
+      </section>
 
-  <section class="sec band-vellum" id="demo" aria-labelledby="d-h">
-    <div class="wrap">
-      <header class="sec-head">
-        <h2 id="d-h" class="h2">Try it with a sample company.</h2>
-        <p class="lede">Switch between the owner, a team member, a client and an AI tool. See what each one can read.</p>
-      </header>
+      <section class="pane sheet sheet-in" aria-labelledby="p2">
+        <div class="pane-h"><h3 id="p2">Orgram approvals</h3><span>You are Emma</span></div>
+        <p class="said">Noah proposed this through Claude</p>
+        <p class="fact" id="new-fact">Client A's launch is 21 March.</p>
+        <dl class="meta">
+          <div><dt>Owner</dt><dd>Noah</dd></div>
+          <div><dt>Source</dt><dd>Client A call</dd></div>
+          <div><dt>Who can see it</dt><dd>Client A delivery</dd></div>
+        </dl>
+        <div class="old"><p>It may replace this fact</p><p><s>Client A's launch is 14 March.</s></p></div>
+        <div class="decide">
+          <div class="choices" id="choices"><button type="button" class="btn btn-red" id="approve">Approve and replace</button><button type="button" class="btn btn-ghost" id="reject">Reject</button></div>
+          <div class="sealed off" id="sealed"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.5 2 3.2-.3 1 3 2.7 1.7-.9 3.1.9 3.1-2.7 1.7-1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1-3-2.7-1.7.9-3.1-.9-3.1 2.7-1.7 1-3 3.2.3z"/><path fill="none" stroke="var(--tick, #fff)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.2 11.2l2.6 2.6 5-5.2"/></svg><span id="seal-text">Approved. The old fact stays in its history.</span></span><button type="button" class="again" id="again">Start again</button></div>
+        </div>
+      </section>
 
-      <div class="demo-tabs" role="tablist" aria-label="Demo views">
-        <button type="button" class="demo-tab" role="tab" id="tab-explore" aria-selected="true" aria-controls="panel-explore">Explore Studio North</button>
-        <button type="button" class="demo-tab" role="tab" id="tab-readers" aria-selected="false" aria-controls="panel-readers" tabindex="-1">One question, three readers</button>
-        <span class="tab-ink" id="tab-ink" aria-hidden="true"></span>
-      </div>
-
-      <div class="demo-shell rv">
-        <!-- Tab 1: Explore Studio North -->
-        <div id="panel-explore" role="tabpanel" aria-labelledby="tab-explore" class="demo-panel">
-          <div class="demo-bar">
-            <div class="demo-roles" role="group" aria-label="Choose who you are" id="demo-roles">
-              <span class="role-pill" id="role-pill" aria-hidden="true"></span>
-              <button type="button" class="role-btn" data-role="lead" aria-pressed="true"><svg aria-hidden="true"><use href="#i-person"/></svg><span>Owner (Emma)</span></button>
-              <button type="button" class="role-btn" data-role="member" aria-pressed="false"><svg aria-hidden="true"><use href="#i-person"/></svg><span>Team member (Noah)</span></button>
-              <button type="button" class="role-btn" data-role="guest" aria-pressed="false"><svg aria-hidden="true"><use href="#i-building"/></svg><span>Client guest (Client A)</span></button>
-              <button type="button" class="role-btn" data-role="ai" aria-pressed="false"><svg aria-hidden="true"><use href="#i-chip"/></svg><span>AI tool (Claude for Noah)</span></button>
-            </div>
-            <label class="demo-search">
-              <svg aria-hidden="true"><use href="#i-search"/></svg>
-              <span class="sr-only">Search sample facts</span>
-              <input type="search" id="demo-q" placeholder="Search facts">
-            </label>
-          </div>
-
-          <div class="demo-body">
-            <div class="demo-left">
-              <div class="demo-left-head">
-                <span class="mono">Sample company, sample data</span>
-                <span class="tab-num" id="demo-count">0 facts</span>
-              </div>
-              <div class="demo-list-wrap">
-                <div class="demo-list" id="demo-list" role="listbox" aria-label="Visible facts"></div>
-                <div class="demo-hidden-fold" id="demo-hidden-fold" aria-live="polite">
-                  <div class="demo-hidden-inner">
-                    <svg aria-hidden="true"><use href="#i-lock"/></svg>
-                    <span id="demo-hidden-text"></span>
-                  </div>
-                </div>
-              </div>
-              <form class="demo-propose" id="demo-propose">
-                <label class="mono" for="demo-new-text">Propose a fact as AI (Client A delivery)</label>
-                <input type="text" id="demo-new-text" placeholder="e.g. Smoke tests run 30 minutes before freeze." maxlength="180">
-                <div class="demo-propose-row">
-                  <span class="mono" id="demo-propose-hint">Saves as proposed, waiting for Emma</span>
-                  <button type="submit" class="btn btn-ink btn-sm">Propose as AI</button>
-                </div>
-              </form>
-            </div>
-
-            <div class="demo-right">
-              <div class="demo-map-panel" data-surface="night">
-                <div class="demo-map-bar">
-                  <div class="sph-pills" id="demo-spheres" aria-label="Jump to sphere"></div>
-                  <button type="button" class="btn btn-ghost-night btn-xs" id="demo-back">Back to mine</button>
-                </div>
-                <div class="demo-canvas-box">
-                  <canvas id="demo-galaxy" tabindex="0" aria-label="Interactive 3D galaxy map of Studio North. Use arrow keys to move between spheres and facts, Enter to open."></canvas>
-                  <p class="sr-only" id="demo-live" aria-live="polite"></p>
-                </div>
-              </div>
-              <div class="demo-detail" id="demo-detail" aria-live="polite"></div>
-            </div>
+      <section class="pane chat" id="pane-ask" aria-labelledby="p3">
+        <div class="pane-h"><h3 id="p3">ChatGPT</h3><span>Olivia is asking here</span></div>
+        <p class="msg msg-me">When does Client A launch?</p>
+        <div class="msg msg-ai"><b>14 March.</b><span class="cite" style="--tick:#A00B23"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.5 2 3.2-.3 1 3 2.7 1.7-.9 3.1.9 3.1-2.7 1.7-1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1-3-2.7-1.7.9-3.1-.9-3.1 2.7-1.7 1-3 3.2.3z"/><path fill="none" stroke="var(--tick, #fff)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.2 11.2l2.6 2.6 5-5.2"/></svg><span>Approved by Emma</span></span></div>
+        <div class="next">
+          <p class="wait" id="wait">Olivia asks again after you decide.</p>
+          <div class="next-in off" id="next-in">
+            <p class="msg msg-me">Has that date moved?</p>
+            <div class="msg msg-ai"><b id="ans">Yes, to 21 March.</b><span class="cite" style="--tick:#A00B23"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.5 2 3.2-.3 1 3 2.7 1.7-.9 3.1.9 3.1-2.7 1.7-1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1-3-2.7-1.7.9-3.1-.9-3.1 2.7-1.7 1-3 3.2.3z"/><path fill="none" stroke="var(--tick, #fff)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.2 11.2l2.6 2.6 5-5.2"/></svg><span id="ans-cite">Owner Noah. Approved by Emma, just now.</span></span></div>
           </div>
         </div>
+      </section>
+      <p class="sr" id="say" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
 
-        <!-- Tab 2: One question, three readers -->
-        <div id="panel-readers" role="tabpanel" aria-labelledby="tab-readers" class="demo-panel readers-panel" hidden>
-          <div class="viewers">
-            <div class="v-side">
-              <div class="ask">
-                <span class="mono">The question</span>
-                <p>What should I know before Sunday's release for Client A?</p>
-              </div>
-              <fieldset>
-                <legend class="mono">Asked by</legend>
-                <div class="seg">
-                  <label><input type="radio" name="viewer" value="head" checked><span class="v-ic" aria-hidden="true"><svg><use href="#i-person"/></svg></span><span class="v-t"><b>Delivery head</b><small>Emma, lead of Client A delivery</small></span></label>
-                  <label><input type="radio" name="viewer" value="guest"><span class="v-ic" aria-hidden="true"><svg><use href="#i-building"/></svg></span><span class="v-t"><b>Client guest</b><small>Client A, with a read-only link</small></span></label>
-                  <label><input type="radio" name="viewer" value="ai"><span class="v-ic" aria-hidden="true"><svg><use href="#i-chip"/></svg></span><span class="v-t"><b>AI assistant</b><small>Acting for Noah, a team member</small></span></label>
-                </div>
-              </fieldset>
-              <p class="v-note" id="v-note">Sees approved facts in their spaces and the proposals waiting for their approval.</p>
-            </div>
+<section class="readers" id="how" aria-labelledby="r-t">
+  <div class="wrap">
+    <div class="readers-top">
+      <h2 class="big" id="r-t">Everyone asks. Each reader gets only their lines.</h2>
+      <p class="lede">Someone asks, "What should I know before Sunday's release for Client A?" Choose who is asking.</p>
+    </div>
+    <fieldset class="who">
+      <legend class="sr">Who is asking</legend>
+      <label><input type="radio" name="reader" value="guest" checked><span>Client A, by guest link</span></label>
+      <label><input type="radio" name="reader" value="ai"><span>Noah's AI tool</span></label>
+      <label><input type="radio" name="reader" value="head"><span>Emma, who leads the space</span></label>
+    </fieldset>
+    <ul class="lines" id="lines">
+      <li data-see="head ai guest"><p class="t"><span class="ink">Staging resets every Sunday at 02:00 IST. Avoid Sunday morning demos.</span><span class="sr"></span></p><p class="m"><span class="ink">Owner Emma. From runbook.md.<br>Approved by Emma.</span></p></li>
+      <li data-see="head ai"><p class="t"><span class="ink">Internal blended cost on this project is 2,100 rupees per hour.</span><span class="sr"></span></p><p class="m"><span class="ink">Owner Emma. From Finance sheet, November.<br>Approved by Emma. Team only.</span></p></li>
+      <li data-see="head ai guest"><p class="t"><span class="ink">Change requests over 3 days of effort need written sign-off from Client A.</span><span class="sr"></span></p><p class="m"><span class="ink">Owner Emma. From Signed SOW v2, section 4.2.<br>Approved by Emma.</span></p></li>
+      <li data-see="head"><p class="t"><span class="ink">Staging resets every Saturday at 23:00 IST.</span><span class="sr"></span></p><p class="m"><span class="ink">From Olivia's AI assistant.<br>Not approved yet. May replace the first line.</span></p></li>
+      <li data-see="head ai guest"><p class="t"><span class="ink">Production credentials live in the team vault, never in this space.</span><span class="sr"></span></p><p class="m"><span class="ink">Owner Emma. From Security policy v3.<br>Approved by Emma.</span></p></li>
+    </ul>
+    <p class="tally" id="tally" aria-live="polite"></p>
+    <p class="note">Sample company, sample data.</p>
+  </div>
+</section>
 
-            <div class="answer">
-              <div class="answer-head">
-                <span class="mono">Sample company, sample data</span>
-                <span class="count tab-num" id="v-count" aria-live="polite">Returned <b>5</b> of 5 facts</span>
-              </div>
-              <ol class="a-list" id="v-list">
-                <li class="a-item" data-id="r1" data-see="head guest ai">
-                  <p class="a-s">Staging resets every Sunday at 02:00 IST. Avoid Sunday morning demos.</p>
-                  <div class="meta"><span><span class="av" aria-hidden="true">E</span>Emma</span><span><svg aria-hidden="true"><use href="#i-source"/></svg>runbook.md</span><span><svg class="seal" aria-hidden="true"><use href="#i-seal"/></svg>Approved by Emma</span><span><svg aria-hidden="true"><use href="#i-eye"/></svg>Team, Client A, AI tools</span></div>
-                </li>
-                <li class="a-item" data-id="r2" data-see="head guest ai">
-                  <p class="a-s">Change requests over 3 days of effort need written sign-off from Client A.</p>
-                  <div class="meta"><span><span class="av" aria-hidden="true">E</span>Emma</span><span><svg aria-hidden="true"><use href="#i-source"/></svg>Signed SOW v2, section 4.2</span><span><svg class="seal" aria-hidden="true"><use href="#i-seal"/></svg>Approved by Emma</span><span><svg aria-hidden="true"><use href="#i-eye"/></svg>Team, Client A, AI tools</span></div>
-                </li>
-                <li class="a-item" data-id="r3" data-see="head guest ai">
-                  <p class="a-s">Production credentials live in the team vault, never in this space.</p>
-                  <div class="meta"><span><span class="av" aria-hidden="true">E</span>Emma</span><span><svg aria-hidden="true"><use href="#i-source"/></svg>Security policy v3</span><span><svg class="seal" aria-hidden="true"><use href="#i-seal"/></svg>Approved by Emma</span><span><svg aria-hidden="true"><use href="#i-eye"/></svg>Team, Client A, AI tools</span></div>
-                </li>
-                <li class="a-item" data-id="r4" data-see="head ai">
-                  <p class="a-s">Internal blended cost on this project is 2,100 rupees per hour.</p>
-                  <div class="meta"><span><span class="av" aria-hidden="true">E</span>Emma</span><span><svg aria-hidden="true"><use href="#i-source"/></svg>Finance sheet, November</span><span><svg class="seal" aria-hidden="true"><use href="#i-seal"/></svg>Approved by Emma</span><span class="chip chip-lock"><svg aria-hidden="true"><use href="#i-lock"/></svg>Team only, never guests</span></div>
-                </li>
-                <li class="a-item" data-id="r5" data-see="head">
-                  <p class="a-s">Staging resets every Saturday at 23:00 IST.</p>
-                  <div class="meta"><span class="chip chip-wait"><svg aria-hidden="true"><use href="#i-pending"/></svg>Proposed replacement</span><span><svg aria-hidden="true"><use href="#i-chip"/></svg>Olivia's AI assistant</span><span><svg aria-hidden="true"><use href="#i-source"/></svg>replaces: Staging resets every Sunday at 02:00 IST…</span></div>
-                </li>
-              </ol>
-            </div>
-          </div>
-        </div>
+<section class="app" aria-labelledby="a-t">
+  <div class="wrap">
+    <h2 class="big" id="a-t">The app your team opens.</h2>
+    <div class="app-grid">
+      <div class="steps">
+        <div><h3>Someone saves it.</h3><p>You, a teammate or your AI tool writes one sentence and says where it came from.</p></div>
+        <div><h3>A person approves it.</h3><p>The lead of that space checks it. An AI tool can skip this step only where someone has chosen to trust it.</p></div>
+        <div><h3>The right people read it.</h3><p>An AI tool sees only what the person who connected it may see. Every read is logged, allowed or denied.</p></div>
+      </div>
+      <figure class="shot">
+        <picture>
+          <source media="(max-width: 640px)" srcset="assets/app-home-phone.webp" width="780" height="1560">
+          <img src="assets/app-home.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="The Orgram app on a space called Client A delivery: a summary waiting for approval, then approved facts, each with its owner, source and approver.">
+        </picture>
+        <figcaption>The real app, sample data</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="pilot" id="companies" aria-labelledby="c-t">
+  <canvas class="orbs" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="pilot-top">
+      <h2 class="big" id="c-t">For companies: one team, four weeks, then you decide.</h2>
+      <div>
+        <p class="lede">We set up your spaces and roles with you, on your own server or one we host.</p>
+        <div class="acts"><a class="btn btn-white" data-book href="mailto:hello@orgram.online?subject=Book%20a%20call%20about%20Orgram">Book a call</a><a class="btn btn-line" href="pilot.html">See the pilot</a></div>
       </div>
     </div>
-  </section>
+    <ol class="weeks">
+      <li><h3>First call</h3><p>We learn how your team works and what must never leak.</p></li>
+      <li><h3>Days 1 to 3</h3><p>We set up spaces, roles and access with you.</p></li>
+      <li><h3>Weeks 1 to 2</h3><p>You add a few documents. People and AI tools propose facts from them.</p></li>
+      <li><h3>Weeks 3 to 4</h3><p>We ask your AI tools your team's real questions, with and without Orgram.</p></li>
+      <li><h3>The end</h3><p>You continue, change the scope or stop.</p></li>
+    </ol>
+    <p class="plain">Orgram has no SOC 2 report and no single sign-on through SAML yet. <a href="security.html">The security page</a> lists what is built and what is not.</p>
+  </div>
+</section>
 
-  <section class="sec" id="doors" aria-labelledby="doors-h">
-    <div class="wrap">
-      <h2 id="doors-h" class="sr-only">Start with Orgram</h2>
-      <div class="two-doors">
-        <div class="door door-you">
-          <h2 class="h2">For you</h2>
-          <p>Everything in the live app is free during the beta.</p>
-          <p class="door-price">Pro will be <span class="inr">₹499</span><span class="usd">$9.99</span> a month when it opens.</p>
-          <div class="door-acts">
-            <a class="btn btn-primary" href="https://app.orgram.online">Start free</a>
-            <a class="door-link" href="pricing.html">See prices</a>
-          </div>
-        </div>
-        <div class="door door-co">
-          <h2 class="h2">For companies</h2>
-          <p>Start with one team for four weeks. We set up your spaces and roles with you, on your own server or one we host.</p>
-          <div class="door-acts">
-            <a class="btn btn-on-red" data-book href="mailto:hello@orgram.online?subject=Book%20a%20call%20about%20Orgram">Book a call</a>
-            <a class="door-link-white" href="pilot.html">How it works for companies</a>
-          </div>
-        </div>
-      </div>
+<section class="faq" aria-labelledby="q-t">
+  <div class="wrap faq-grid">
+    <h2 class="big" id="q-t">Fair questions.</h2>
+    <div>
+      <details><summary>Which AI tools work with it?</summary><p>We have tested Claude and ChatGPT. Models you run with Ollama connect through a small helper program. Other tools may work, but we have not tested them yet.</p></details>
+      <details><summary>Who can see what I save?</summary><p>Only the people and AI tools allowed in that space. The people who run our servers can technically read stored text and files, because it is not end-to-end encrypted. A company can run Orgram on its own server.</p></details>
+      <details><summary>What does it cost?</summary><p>The live app is free during the beta. Pro and Ultra are not open yet. Their prices are on the <a href="pricing.html">pricing page</a>.</p></details>
+      <details><summary>Does it work on my phone?</summary><p>Yes, in your phone's browser, and you can add it to your home screen. There is no app store version.</p></details>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="sec" id="faq" aria-labelledby="f-h">
-    <div class="wrap faq-wrap">
-      <h2 id="f-h" class="h2">Questions</h2>
-      <div class="faq-list">
-        <details><summary>Which AI tools work with it?</summary><p>We have tested Claude and ChatGPT. Models you run with Ollama connect through a small helper program. Other tools may work, but we have not tested them yet.</p></details>
-        <details><summary>Who can see what I save?</summary><p>Only the people and AI tools allowed in that space. The people who run our servers can technically read stored text and files, because it is not end-to-end encrypted. A company can run Orgram on its own server.</p></details>
-        <details><summary>What does it cost?</summary><p>The live app is free during the beta. Pro and Ultra are not open yet. Their prices are on the pricing page.</p></details>
-        <details><summary>Does it work on my phone?</summary><p>Yes, in your phone's browser, and you can add it to your home screen. There is no app store version.</p></details>
-      </div>
+<section class="close" aria-labelledby="z-t">
+  <canvas class="orbs" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2 class="big" id="z-t">Put a name on every fact.</h2>
+    <div class="close-row">
+      <p class="lede">Free during the beta. If it is full, you join the waitlist. Pro will be <span class="inr">₹499</span><span class="usd">$9.99</span> a month when it opens.</p>
+      <div class="acts"><a class="btn btn-white" href="https://app.orgram.online">Start free</a><a class="btn btn-line" data-book href="mailto:hello@orgram.online?subject=Book%20a%20call%20about%20Orgram">Book a call</a></div>
     </div>
-  </section>
-
-  <section class="closer" id="pilot" data-surface="night" aria-labelledby="c-h">
-    <div class="wrap closer-in">
-      <div class="closer-seal-slot" id="closer-seal-slot" aria-hidden="true"><canvas id="closer-seal" width="260" height="260"></canvas></div>
-      <h2 id="c-h" class="h2">Put a name on every fact.</h2>
-      <div class="closer-acts">
-        <a class="btn btn-primary" href="https://app.orgram.online">Start free</a>
-        <a class="hero-link" data-book href="mailto:hello@orgram.online?subject=Book%20a%20call%20about%20Orgram">Book a call</a>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 </main>
-<footer class="site-foot" data-surface="night">
+
+<footer class="foot">
   <div class="wrap foot-row">
-    <nav class="foot-links" aria-label="Footer">
+    <nav aria-label="Footer">
       <a href="security.html">Security</a>
       <a href="https://app.orgram.online/privacy.html">Privacy</a>
       <a href="https://app.orgram.online/terms.html">Terms</a>
       <a href="mailto:hello@orgram.online">hello@orgram.online</a>
       <a href="mailto:security@orgram.online">security@orgram.online</a>
     </nav>
-    <div class="foot-right">
-      <fieldset class="theme-switch" aria-label="Theme">
-        <label><input type="radio" name="theme" value="system" checked>System</label>
-        <label><input type="radio" name="theme" value="light">Light</label>
-        <label><input type="radio" name="theme" value="dark">Dark</label>
-      </fieldset>
-      <p class="foot-copy">Built by Shrestha Pandey · © 2026 Orgram</p>
-    </div>
+    <fieldset class="theme" aria-label="Theme">
+      <label><input type="radio" name="theme" value="system" checked><span>System</span></label>
+      <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+      <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+    </fieldset>
+    <p>Built by Shrestha Pandey · © 2026 Orgram</p>
   </div>
 </footer>
 </body>
