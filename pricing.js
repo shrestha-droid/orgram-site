@@ -1,21 +1,52 @@
-/* Orgram pricing page: billing-length announcement, plan buttons that preselect
-   the sign-up form, and the sign-up POST. The switches themselves are pure CSS. */
+/* Orgram pricing page: currency & billing-length announcement, plan buttons that preselect
+   the sign-up form, and the sign-up POST. Nothing is stored or sent for currency. */
 (() => {
   "use strict";
 
   const ENDPOINT = "https://krnevrwutazkdnyxvjnl.supabase.co/rest/v1/orgram_waitlist";
   const KEY = "sb_publishable_53JbsTaRjIclB7cttWKpKg_MXu8sOSl"; // publishable, public by design
-  const PLANS = ["free", "pro", "ultra"];
+  const PLANS = ["pro", "ultra"];
   const MAIL = "hello@orgram.online";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
-  // Prices swap via CSS; tell screen readers what changed.
   const live = document.getElementById("term-live");
-  document.querySelectorAll('input[name="term"]').forEach((r) => {
+  const curRadios = () => [...document.querySelectorAll('input[name="cur"]')];
+  const termRadios = () => [...document.querySelectorAll('input[name="term"]')];
+
+  const announce = () => {
+    if (!live) return;
+    const cur = document.documentElement.dataset.cur === "usd" ? "US dollars" : "Indian rupees";
+    const t = termRadios().find((r) => r.checked)?.value || "1";
+    live.textContent = `Showing prices in ${cur} for ${t} ${t === "1" ? "month" : "months"}.`;
+  };
+
+  const syncCurrency = () => {
+    const cur = document.documentElement.dataset.cur === "usd" ? "usd" : "inr";
+    curRadios().forEach((r) => { r.checked = r.value === cur; });
+    if (cur === "usd") {
+      const checked = termRadios().find((r) => r.checked);
+      if (checked && (checked.value === "3" || checked.value === "6")) {
+        const one = termRadios().find((r) => r.value === "1");
+        if (one) one.checked = true;
+      }
+    }
+    announce();
+  };
+
+  curRadios().forEach((r) => {
     r.addEventListener("change", () => {
-      if (live && r.checked) live.textContent = `Showing totals for ${r.value} ${r.value === "1" ? "month" : "months"}.`;
+      if (!r.checked) return;
+      document.documentElement.dataset.cur = r.value === "usd" ? "usd" : "inr";
+      syncCurrency();
     });
   });
+
+  termRadios().forEach((r) => {
+    r.addEventListener("change", () => { if (r.checked) announce(); });
+  });
+
+  syncCurrency();
+  window.addEventListener("pageshow", syncCurrency);
 
   const form = document.getElementById("signup-form");
   if (!form) return;
@@ -24,7 +55,6 @@
   const done = document.getElementById("signup-done");
   const submit = form.querySelector('button[type="submit"]');
 
-  // "Sign up for Pro" etc.: pick the plan, bring the form into view, focus email.
   document.querySelectorAll("a[data-plan]").forEach((a) => {
     a.addEventListener("click", (e) => {
       const radio = form.querySelector(`input[name="plan"][value="${a.dataset.plan}"]`);
@@ -41,7 +71,7 @@
     form.hidden = true;
     done.hidden = false;
     done.focus({ preventScroll: true });
-    done.scrollIntoView({ block: "center" }); // the card is shorter than the form it replaces
+    done.scrollIntoView({ block: "center" });
   };
 
   const showError = () => {
@@ -57,7 +87,6 @@
     status.classList.remove("is-err");
     status.textContent = "";
 
-    // Honeypot: a person never fills this. Send nothing.
     if (form.elements.website.value) { showDone(); return; }
 
     const value = email.value.trim().toLowerCase();
@@ -76,9 +105,9 @@
         body: JSON.stringify({ email: value, plan }),
         signal: AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined,
       });
-      ok = res.status === 201 || res.status === 409; // 409: already signed up
+      ok = res.status === 201 || res.status === 409;
     } catch {
-      ok = false; // network error or 10 s timeout
+      ok = false;
     }
 
     submit.disabled = false;

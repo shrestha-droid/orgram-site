@@ -71,40 +71,20 @@
     nightSections.forEach((s) => headIO.observe(s));
   }
 
-  // ---- Mobile menu sheet ----
+  // ---- Mobile menu ----
   const menuBtn = document.getElementById("menu-btn");
-  const siteMenu = document.getElementById("site-menu");
-  const menuClose = document.getElementById("menu-close");
-  if (menuBtn && siteMenu && menuClose) {
-    const focusables = () => [...siteMenu.querySelectorAll('a[href], button:not([disabled])')];
-    const openMenu = () => {
-      siteMenu.classList.add("open");
-      siteMenu.setAttribute("aria-hidden", "false");
-      menuBtn.setAttribute("aria-expanded", "true");
-      document.body.classList.add("menu-open");
-      const firstLink = siteMenu.querySelector(".site-menu-nav a");
-      if (firstLink) firstLink.focus();
+  const menu = document.getElementById("mobile-menu");
+  if (menuBtn && menu) {
+    const setMenu = (open) => {
+      menu.hidden = !open;
+      menuBtn.setAttribute("aria-expanded", String(open));
     };
-    const closeMenu = (restoreFocus = true) => {
-      siteMenu.classList.remove("open");
-      siteMenu.setAttribute("aria-hidden", "true");
-      menuBtn.setAttribute("aria-expanded", "false");
-      document.body.classList.remove("menu-open");
-      if (restoreFocus) menuBtn.focus();
-    };
-    menuBtn.addEventListener("click", openMenu);
-    menuClose.addEventListener("click", () => closeMenu(true));
-    siteMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => closeMenu(false)));
+    menuBtn.addEventListener("click", () => setMenu(menu.hidden));
+    document.addEventListener("click", (e) => {
+      if (!menuBtn.contains(e.target) && (!menu.contains(e.target) || e.target.closest("a"))) setMenu(false);
+    });
     document.addEventListener("keydown", (e) => {
-      if (!siteMenu.classList.contains("open")) return;
-      if (e.key === "Escape") { e.preventDefault(); closeMenu(true); return; }
-      if (e.key === "Tab") {
-        const list = focusables();
-        if (!list.length) return;
-        const first = list[0], last = list[list.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
+      if (e.key === "Escape" && !menu.hidden) { setMenu(false); menuBtn.focus(); }
     });
   }
 
@@ -496,13 +476,13 @@
     };
 
     const fontsWait = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    fontsWait.then(() => { startHero(); Loop.wake(); });
+    fontsWait.then(() => requestAnimationFrame(() => requestAnimationFrame(() => { startHero(); Loop.wake(); })));
 
     Loop.add(heroCanvas, (now) => {
       if (!W || !H) layoutHero();
       if (!W || !H) return false;
 
-      const reduced = isReduced();
+      const reduced = isReduced() || window.innerWidth < 700;
       const compact = W < 1000;
       const t = reduced ? Orb.STILL_T : now / 1000;
       const elapsed = started ? (now - startTime) : 0;
@@ -595,42 +575,6 @@
         ctx.save();
         ctx.globalAlpha = p.alpha;
         Orb.B.drawPerson(ctx, p, t);
-        ctx.restore();
-      }
-
-      // Draw ALL 8 labels (never hide a name; pick first clear side, else minimum-overlap side)
-      const placed = [];
-      const allLabels = [...HERO_SPHERES, ...HERO_PEOPLE];
-      for (const n of allLabels) {
-        if (!n.vis) continue;
-        let chosenSide = n.side, chosenBox = null;
-        let bestScore = Infinity;
-        for (const side of sideOrder(n.side)) {
-          const b = evalLabelBox(n, side, compact);
-          if (isLabelClear(b, placed, compact, HERO_SPHERES, n)) {
-            chosenSide = side;
-            chosenBox = b;
-            break;
-          }
-          let score = 0;
-          if (b[0] < 4) score += (4 - b[0]) * 50;
-          if (b[1] < 4) score += (4 - b[1]) * 50;
-          if (b[2] > W - 4) score += (b[2] - (W - 4)) * 50;
-          if (b[3] > H - 4) score += (b[3] - (H - 4)) * 50;
-          if (textAvoid) score += rectOverlapArea(b, textAvoid) * 4;
-          if (cardAvoid) score += rectOverlapArea(b, cardAvoid) * 4;
-          for (const p of placed) score += rectOverlapArea(b, p) * 6;
-          for (const s of HERO_SPHERES) {
-            if (s !== n && boxHitsCircle(b, s.x, s.y, s.r + 6)) score += 600;
-          }
-          if (score < bestScore) { bestScore = score; chosenSide = side; chosenBox = b; }
-        }
-        n.side = chosenSide;
-        placed.push(chosenBox);
-        ctx.save();
-        ctx.globalAlpha = n.alpha;
-        if (compact) Orb.drawCompactLabel(ctx, n, W);
-        else Orb.B.drawLabel(ctx, n, t, W);
         ctx.restore();
       }
 

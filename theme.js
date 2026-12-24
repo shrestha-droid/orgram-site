@@ -16,6 +16,7 @@
   };
 
   apply(read());
+  root.classList.add("js");                /* styles.css hides the no-script fallbacks behind this */
 
   const init = () => {
     const inputs = document.querySelectorAll('input[name="theme"]');
