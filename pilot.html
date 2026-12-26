@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#C8102E">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C1B1A" media="(prefers-color-scheme: dark)">
   <title>Orgram for companies: start with one team</title>
   <meta name="description" content="A paid four-week start with one team. We set up your spaces and roles, connect your AI tools and compare the answers. Book a call.">
   <link rel="canonical" href="https://orgram.online/pilot.html">
@@ -15,26 +16,22 @@
   <meta property="og:description" content="A paid four-week start with one team. We set up your spaces and roles, connect your AI tools and compare the answers. Book a call.">
   <meta property="og:url" content="https://orgram.online/pilot.html">
   <meta property="og:image" content="https://orgram.online/assets/og.png">
-  <meta property="og:image:alt" content="One memory for you, your team and your AI tools.">
+  <meta property="og:image:alt" content="Orgram: save a fact once and use it with any AI.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Orgram for companies: start with one team">
   <meta name="twitter:description" content="A paid four-week start with one team. We set up your spaces and roles, connect your AI tools and compare the answers. Book a call.">
   <meta name="twitter:image" content="https://orgram.online/assets/og.png">
-  <meta name="twitter:image:alt" content="One memory for you, your team and your AI tools.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100..125,400..700&family=Newsreader:opsz,wght@6..72,400&display=swap">
-  <script src="theme.js?v=4fd1d2c"></script>
-  <link rel="stylesheet" href="home.css?v=4fd1d2c">
-  <script src="book.js?v=4fd1d2c" defer></script>
-  <script src="orbital.js?v=4fd1d2c" defer></script>
-  <script src="home.js?v=4fd1d2c" defer></script>
+  <meta name="twitter:image:alt" content="Orgram: save a fact once and use it with any AI.">
+  <script src="theme.js?v=5614fdc"></script>
+  <link rel="stylesheet" href="home.css?v=5614fdc">
+  <script src="book.js?v=5614fdc" defer></script>
+  <script src="home.js?v=5614fdc" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="head">
   <div class="wrap head-in">
-    <a class="brand" href="./" aria-label="Orgram home"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#F3F0EB"><path d="M12.00 1.50L15.00 3.25L15.00 7.50L10.50 7.50L7.50 10.50L7.50 19.88L3.00 17.25L3.00 6.75z"/><path d="M12.00 22.50L9.00 20.75L9.00 16.50L13.50 16.50L16.50 13.50L16.50 4.12L21.00 6.75L21.00 17.25z"/></g></svg>Orgram</a>
+    <a class="brand" href="./" aria-label="Orgram home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 1.50L15.00 3.25L15.00 7.50L10.50 7.50L7.50 10.50L7.50 19.88L3.00 17.25L3.00 6.75z"/><path d="M12.00 22.50L9.00 20.75L9.00 16.50L13.50 16.50L16.50 13.50L16.50 4.12L21.00 6.75L21.00 17.25z"/></svg>Orgram</a>
     <nav class="nav" aria-label="Main">
       <a href="./#how">How it works</a>
       <a href="pricing.html">Pricing</a>
@@ -42,8 +39,8 @@
     </nav>
     <div class="head-acts">
       <a class="signin" href="https://app.orgram.online">Sign in</a>
-      <a class="btn btn-white btn-sm" href="https://app.orgram.online">Start free</a>
-      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6.5h16M2 13.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <a class="btn btn-main btn-sm" href="https://app.orgram.online">Start free</a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6.5h16M2 13.5h16"/></svg></button>
     </div>
   </div>
   <div class="mobile-menu" id="mobile-menu" hidden>
@@ -53,73 +50,57 @@
       <a href="pilot.html" aria-current="page">For companies</a>
       <a href="security.html">Security</a>
       <a href="https://app.orgram.online">Sign in</a>
-      <a class="btn btn-white" data-book href="mailto:hello@orgram.online?subject=Book%20a%20call%20about%20Orgram">Book a call</a>
+      <a class="btn btn-line" data-book href="mailto:hello@orgram.online?subject=Book%20a%20call%20about%20Orgram">Book a call</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 <section class="hero" aria-labelledby="h-t">
-  <canvas class="orbs" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div class="hero-top">
-      <h1 class="big" id="h-t">Start with one team. Decide in four weeks.</h1>
-      <div class="hero-side">
-        <p class="lede">We set up your spaces and roles with you, connect your AI tools, and compare their answers with and without Orgram.</p>
-        <div class="acts"><a class="btn btn-white" data-book href="mailto:hello@orgram.online?subject=Book%20a%20call%20about%20Orgram">Book a call</a><a class="btn btn-line" href="security.html">Read about security</a></div>
-      </div>
-    </div>
-    <div class="below">
-      <div class="versus-h"><h2>“When does Client A launch?”</h2><p>Example of the side-by-side check</p></div>
-      <div class="versus">
-        <div class="pane chat">
-          <div class="pane-h"><h3>Without Orgram</h3><span>Your AI tool</span></div>
-          <p class="ans">I don’t have a launch date for Client A.</p>
-          <p class="cite">No source</p>
-        </div>
-        <div class="pane card sheet-in">
-          <div class="pane-h"><h3>With Orgram</h3><span>Same tool, same question</span></div>
-          <p class="ans">21 March.</p>
-          <dl class="meta"><div><dt>Owner</dt><dd>Noah</dd></div><div><dt>Source</dt><dd>Client A call</dd></div><div><dt>Approved by</dt><dd>Emma</dd></div></dl>
-        </div>
-      </div>
+  <div class="wrap hero-top">
+    <h1 class="big" id="h-t">Start with one team. Decide in four weeks.</h1>
+    <p class="lede">We set up your spaces and roles with you, connect your AI tools, and compare their answers with and without Orgram.</p>
+    <div class="acts"><a class="btn btn-main" data-book href="mailto:hello@orgram.online?subject=Book%20a%20call%20about%20Orgram">Book a call</a><a class="quiet" href="security.html">Read about security</a></div>
+  </div>
+  <div class="wrap below">
+    <div class="versus-h"><h2>“When does Client A launch?”</h2><p class="fine">Example of the side-by-side check</p></div>
+    <div class="versus">
+      <div class="bare"><h3>Without Orgram<span>Your AI tool</span></h3><p class="ans">I don’t have a launch date for Client A.</p><p class="cite">No source</p></div>
+      <div class="card"><h3>With Orgram<span>Same tool, same question</span></h3><p class="ans">21 March.</p>
+        <dl class="pts"><div><span class="pt" aria-hidden="true">N</span><dt>Owner</dt><dd>Noah</dd></div><div><span class="pt" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6.8 9.2a2.8 2.8 0 0 0 4 0l2-2a2.8 2.8 0 0 0-4-4l-.7.7M9.2 6.8a2.8 2.8 0 0 0-4 0l-2 2a2.8 2.8 0 0 0 4 4l.7-.7"/></svg></span><dt>Source</dt><dd>Client A call</dd></div><div><span class="pt ok" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.3 3.2L13 4.8"/></svg></span><dt>Approved by</dt><dd>Emma</dd></div></dl></div>
     </div>
   </div>
 </section>
 
-<section class="pilot" aria-labelledby="w-t">
-  <canvas class="orbs" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div class="pilot-top">
+<section aria-labelledby="w-t">
+  <div class="wrap duo">
+    <div class="duo-side">
       <h2 class="big" id="w-t">How the four weeks run.</h2>
-      <dl class="facts"><div><dt>Length</dt><dd>4 weeks</dd></div><div><dt>Size</dt><dd>One team</dd></div><div><dt>Runs on</dt><dd>Your own server or one we host</dd></div></dl>
+      <p class="lede">One team, on your own server or one we host.</p>
+      <p class="lede">The four weeks are paid. We agree the scope and cost on the call.</p>
     </div>
-    <ol class="weeks">
+    <ol class="rows">
       <li><h3>First call</h3><p>We learn how your team works and what must never leak.</p></li>
       <li><h3>Days 1 to 3</h3><p>We set up spaces, roles and access with you.</p></li>
       <li><h3>Weeks 1 to 2</h3><p>You add a few documents. People and AI tools propose facts from them.</p></li>
       <li><h3>Weeks 3 to 4</h3><p>We ask your AI tools your team's real questions, with and without Orgram.</p></li>
       <li><h3>The end</h3><p>You continue, change the scope or stop.</p></li>
     </ol>
-    <p class="plain">The four weeks are paid. We agree the scope and cost on the call.</p>
   </div>
 </section>
 
-<section class="split" aria-label="What you get and what we need">
-  <div class="wrap">
-    <div><h2 class="big">You get</h2><ul><li>Spaces, roles and approval rules set up for your team.</li><li>Claude, ChatGPT or other supported AI tools connected.</li><li>A side-by-side check on your team's real questions.</li><li>Full export of everything you saved, even if you stop.</li></ul></div>
-    <div><h2 class="big">We need</h2><ul><li>One team lead who can approve facts during the four weeks.</li><li>A handful of real documents to start from.</li><li>Ten real questions your team asks every week.</li><li>One 30-minute check-in at the end of week four.</li></ul></div>
+<section aria-label="What you get and what we need">
+  <div class="wrap lists">
+    <div><h2 class="big">You get</h2><ul class="rows"><li>Spaces, roles and approval rules set up for your team.</li><li>Claude, ChatGPT or other supported AI tools connected.</li><li>A side-by-side check on your team's real questions.</li><li>Full export of everything you saved, even if you stop.</li></ul></div>
+    <div><h2 class="big">We need</h2><ul class="rows"><li>One team lead who can approve facts during the four weeks.</li><li>A handful of real documents to start from.</li><li>Ten real questions your team asks every week.</li><li>One 30-minute check-in at the end of week four.</li></ul></div>
   </div>
 </section>
 
 <section class="close" aria-labelledby="z-t">
-  <canvas class="orbs" aria-hidden="true"></canvas>
-  <div class="wrap">
+  <div class="wrap sec-top mid">
     <h2 class="big" id="z-t">Tell us what your team keeps asking.</h2>
-    <div class="close-row">
-      <p class="lede">We start with one team for four weeks.</p>
-      <div class="acts"><a class="btn btn-white" data-book href="mailto:hello@orgram.online?subject=Book%20a%20call%20about%20Orgram">Book a call</a></div>
-    </div>
+    <p class="lede">We start with one team for four weeks.</p>
+    <div class="acts"><a class="btn btn-main" data-book href="mailto:hello@orgram.online?subject=Book%20a%20call%20about%20Orgram">Book a call</a></div>
   </div>
 </section>
 </main>

@@ -1,5 +1,4 @@
-/* Orgram orbital instrument renderer (the app's ui/orbital.js, plus sp.hot: the accent colour
-   to use where scarlet would vanish, such as on the scarlet bands).
+/* Orgram orbital instrument renderer (based on ui-mockup/spheres.html Option B, tuned brighter).
    Exposes window.Orbital only. */
 (() => {
   'use strict';
@@ -18,7 +17,7 @@
     const x = s.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
     stops.forEach(([o, a]) => g.addColorStop(o, rgba(c, a))); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return s;
   }
-  const GLOW_E = sprite(EMB, [[0, .85], [.12, .4], [.4, .08], [1, 0]]);
+  const GLOW_E = sprite(SCAR, [[0, .34], [.5, .16], [1, 0]]);
   const GLOW_M = sprite(MOON, [[0, 1], [.12, .5], [.35, .06], [1, 0]]);
 
   function box(n, w, h, gap, W) {
@@ -52,7 +51,7 @@
       return [sp.x + x * sp.r, sp.y + (y * ct - z * st) * sp.r, y * st + z * ct];
     },
     drawSphere(ctx, sp, t, g) {
-      const R = sp.r, cx = sp.x, cy = sp.y, co = sp.kind === 'company', hot = sp.hot || SCAR, emb = sp.hot || EMB;
+      const R = sp.r, cx = sp.x, cy = sp.y, co = sp.kind === 'company';
       ctx.lineWidth = 1;
       // dial bezel: rotating ticks
       const rot = t * .05 * sp.dir, nT = R > 110 ? 120 : R > 55 ? 72 : 36, maj = nT / 12;
@@ -67,7 +66,7 @@
       ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
       // radar sweep along the bezel
       const sw = t * .7 + sp.phase * TAU; ctx.lineWidth = 1.5;
-      for (let k = 0; k < 12; k++) { ctx.strokeStyle = rgba(emb, .10 + k * .08); ctx.beginPath(); ctx.arc(cx, cy, R, sw + k * .05, sw + (k + 1) * .05); ctx.stroke(); }
+      for (let k = 0; k < 12; k++) { ctx.strokeStyle = rgba(EMB, .10 + k * .08); ctx.beginPath(); ctx.arc(cx, cy, R, sw + k * .05, sw + (k + 1) * .05); ctx.stroke(); }
       ctx.lineWidth = 1;
       // inner reference circle
       ctx.setLineDash([1, 3]); ctx.strokeStyle = rgba(MOON, .28); ctx.beginPath(); ctx.arc(cx, cy, R * .3, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
@@ -85,15 +84,15 @@
       let first = true;
       for (const ring of g.rings) for (const s of ring.sats) {
         const [X, Y, Z] = this.ringPt(sp, ring, s.ph + t * s.sp, t), f = Z > 0, sz = f ? 4 : 2.5;
-        ctx.fillStyle = first ? rgba(hot, f ? 1 : .45) : rgba(MOON, f ? .95 : .6);
+        ctx.fillStyle = first ? rgba(SCAR, f ? 1 : .45) : rgba(MOON, f ? .95 : .6);
         ctx.fillRect(Math.round(X - sz / 2), Math.round(Y - sz / 2), sz, sz);
-        if (first && f) { ctx.strokeStyle = rgba(hot, .8); ctx.strokeRect(Math.round(X) - 3.5, Math.round(Y) - 3.5, 7, 7); }
+        if (first && f) { ctx.strokeStyle = rgba(SCAR, .8); ctx.strokeRect(Math.round(X) - 3.5, Math.round(Y) - 3.5, 7, 7); }
         first = false;
       }
       // core: tight glow + sharp point + crosshair
       ctx.globalCompositeOperation = 'lighter';
       const gs = R * .80 * (1 + .07 * Math.sin(t * 2.1 + sp.phase * 9));
-      ctx.globalAlpha = sp.hot ? .4 : .85; ctx.drawImage(sp.hot ? GLOW_M : GLOW_E, cx - gs / 2, cy - gs / 2, gs, gs);
+      ctx.globalAlpha = .85; ctx.drawImage(GLOW_E, cx - gs / 2, cy - gs / 2, gs, gs);
       const ms = Math.max(12, R * .16); ctx.globalAlpha = .9; ctx.drawImage(GLOW_M, cx - ms / 2, cy - ms / 2, ms, ms);
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
       ctx.fillStyle = rgba(MOON, 1); ctx.beginPath(); ctx.arc(cx, cy, Math.max(1.6, R * .02), 0, TAU); ctx.fill();

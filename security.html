@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#C8102E">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C1B1A" media="(prefers-color-scheme: dark)">
   <title>Security: Orgram</title>
   <meta name="description" content="Orgram checks every read on the server. See how access control, AI tool permissions, read logs and honest security status work.">
   <link rel="canonical" href="https://orgram.online/security.html">
@@ -15,26 +16,22 @@
   <meta property="og:description" content="Orgram checks every read on the server. See how access control, AI tool permissions, read logs and honest security status work.">
   <meta property="og:url" content="https://orgram.online/security.html">
   <meta property="og:image" content="https://orgram.online/assets/og.png">
-  <meta property="og:image:alt" content="One memory for you, your team and your AI tools.">
+  <meta property="og:image:alt" content="Orgram: save a fact once and use it with any AI.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Security: Orgram">
   <meta name="twitter:description" content="Orgram checks every read on the server. See how access control, AI tool permissions, read logs and honest security status work.">
   <meta name="twitter:image" content="https://orgram.online/assets/og.png">
-  <meta name="twitter:image:alt" content="One memory for you, your team and your AI tools.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100..125,400..700&family=Newsreader:opsz,wght@6..72,400&display=swap">
-  <script src="theme.js?v=4fd1d2c"></script>
-  <link rel="stylesheet" href="home.css?v=4fd1d2c">
-  <script src="book.js?v=4fd1d2c" defer></script>
-  <script src="orbital.js?v=4fd1d2c" defer></script>
-  <script src="home.js?v=4fd1d2c" defer></script>
+  <meta name="twitter:image:alt" content="Orgram: save a fact once and use it with any AI.">
+  <script src="theme.js?v=5614fdc"></script>
+  <link rel="stylesheet" href="home.css?v=5614fdc">
+  <script src="book.js?v=5614fdc" defer></script>
+  <script src="home.js?v=5614fdc" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="head">
   <div class="wrap head-in">
-    <a class="brand" href="./" aria-label="Orgram home"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#F3F0EB"><path d="M12.00 1.50L15.00 3.25L15.00 7.50L10.50 7.50L7.50 10.50L7.50 19.88L3.00 17.25L3.00 6.75z"/><path d="M12.00 22.50L9.00 20.75L9.00 16.50L13.50 16.50L16.50 13.50L16.50 4.12L21.00 6.75L21.00 17.25z"/></g></svg>Orgram</a>
+    <a class="brand" href="./" aria-label="Orgram home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 1.50L15.00 3.25L15.00 7.50L10.50 7.50L7.50 10.50L7.50 19.88L3.00 17.25L3.00 6.75z"/><path d="M12.00 22.50L9.00 20.75L9.00 16.50L13.50 16.50L16.50 13.50L16.50 4.12L21.00 6.75L21.00 17.25z"/></svg>Orgram</a>
     <nav class="nav" aria-label="Main">
       <a href="./#how">How it works</a>
       <a href="pricing.html">Pricing</a>
@@ -42,8 +39,8 @@
     </nav>
     <div class="head-acts">
       <a class="signin" href="https://app.orgram.online">Sign in</a>
-      <a class="btn btn-white btn-sm" href="https://app.orgram.online">Start free</a>
-      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6.5h16M2 13.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <a class="btn btn-main btn-sm" href="https://app.orgram.online">Start free</a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6.5h16M2 13.5h16"/></svg></button>
     </div>
   </div>
   <div class="mobile-menu" id="mobile-menu" hidden>
@@ -51,43 +48,41 @@
       <a href="./#how">How it works</a>
       <a href="pricing.html">Pricing</a>
       <a href="pilot.html">For companies</a>
-      <a href="security.html" aria-current="page">Security</a>
+      <a href="security.html">Security</a>
       <a href="https://app.orgram.online">Sign in</a>
-      <a class="btn btn-white" data-book href="mailto:hello@orgram.online?subject=Book%20a%20call%20about%20Orgram">Book a call</a>
+      <a class="btn btn-line" data-book href="mailto:hello@orgram.online?subject=Book%20a%20call%20about%20Orgram">Book a call</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-<section class="hero sec" aria-labelledby="h-t">
-  <canvas class="orbs" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div class="hero-top">
-      <h1 class="big" id="h-t">Who can see what.</h1>
-      <div class="hero-side">
-        <p class="lede">Orgram checks every read on the server. If no rule allows it, the answer is no.</p>
-        <div class="acts"><a class="btn btn-white" href="mailto:security@orgram.online?subject=Orgram%20security">Email security</a><a class="btn btn-line" href="#not-built">What is not built yet</a></div>
-      </div>
-    </div>
-    <div class="pane card below sheet-in log">
-      <div class="pane-h"><h2>Read log</h2><span>Example</span></div>
+<section class="hero" aria-labelledby="h-t">
+  <div class="wrap hero-top">
+    <h1 class="big" id="h-t">Who can see what.</h1>
+    <p class="lede">Orgram checks every read on the server. If no rule allows it, the answer is no.</p>
+    <div class="acts"><a class="btn btn-main" href="mailto:security@orgram.online?subject=Orgram%20security">Email security</a><a class="quiet" href="#not-built">What is not built yet</a></div>
+  </div>
+  <div class="wrap below">
+    <div class="card sheet">
+      <h2 class="fine table-note">Read log, example</h2>
       <table>
         <thead><tr><th scope="col">Who</th><th scope="col">How</th><th scope="col">Asked for</th><th scope="col">Result</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Emma</th><td>Orgram app</td><td>Client A launch date</td><td><span class="chip">Allowed</span></td></tr>
-          <tr><th scope="row">Noah's AI tool</th><td>Claude</td><td>Client A launch date</td><td><span class="chip">Allowed</span></td></tr>
-          <tr><th scope="row">Noah's AI tool</th><td>Claude</td><td>A restricted fact</td><td><span class="chip chip-on">Denied</span></td></tr>
-          <tr><th scope="row">Guest link</th><td>Shared link</td><td>Another space</td><td><span class="chip chip-on">Denied</span></td></tr>
+          <tr><th scope="row">Emma</th><td>Orgram app</td><td>Client A launch date</td><td><span class="yes">Allowed</span></td></tr>
+          <tr><th scope="row">Noah's AI tool</th><td>Claude</td><td>Client A launch date</td><td><span class="yes">Allowed</span></td></tr>
+          <tr><th scope="row">Noah's AI tool</th><td>Claude</td><td>A restricted fact</td><td><span class="no">Denied</span></td></tr>
+          <tr><th scope="row">Guest link</th><td>Shared link</td><td>Another space</td><td><span class="no">Denied</span></td></tr>
         </tbody>
       </table>
     </div>
   </div>
 </section>
 
-<section class="rules" id="rules" aria-labelledby="r-t">
-  <div class="wrap">
+<section id="rules" aria-labelledby="r-t">
+  <div class="wrap duo">
     <h2 class="big" id="r-t">Core rules</h2>
-    <ul class="rule-rows">
+    <div>
+    <ul class="rows">
       <li><h3>Deny by default.</h3><p>Every read, search and file request is checked on the server against the caller's spaces and role. If no rule allows it, Orgram returns nothing.</p></li>
       <li><h3>An AI tool sees what its person sees.</h3><p>An AI connection runs under the person who connected it. It can read only approved facts they may read, and can propose new facts only where they may write.</p></li>
       <li><h3>Every read is logged.</h3><p>Every read, allowed or denied, is recorded with who asked, how they asked and whether it was allowed.</p></li>
@@ -95,22 +90,22 @@
     </ul>
     <details class="more">
       <summary>Six more rules</summary>
-      <div class="six">
-        <div><h3>AI proposals wait for approval.</h3><p>An AI tool cannot approve its own proposals. It can skip approval only in a space where a lead has explicitly chosen to trust that tool.</p></div>
-        <div><h3>Restricted facts stay private.</h3><p>A restricted fact is visible only to its owner and the company owner, never to other team members or AI tools.</p></div>
-        <div><h3>Private chat spaces stay yours.</h3><p>Imported personal chats are visible only to you, not to company owners or other members.</p></div>
-        <div><h3>Guest links are read-only and expire.</h3><p>A shared guest link shows only the chosen fact or space, expires on the date you set, and can be revoked early.</p></div>
-        <div><h3>Secrets are blocked before saving.</h3><p>Common API keys, passwords and private keys are rejected before a fact is stored.</p></div>
-        <div><h3>No cross-company leakage.</h3><p>Every query is scoped to one company at the database layer, and missing or forbidden items return the same answer so nothing reveals whether an item exists.</p></div>
-      </div>
+      <ul class="rows">
+      <li><h3>AI proposals wait for approval.</h3><p>An AI tool cannot approve its own proposals. It can skip approval only in a space where a lead has explicitly chosen to trust that tool.</p></li>
+      <li><h3>Restricted facts stay private.</h3><p>A restricted fact is visible only to its owner and the company owner, never to other team members or AI tools.</p></li>
+      <li><h3>Private chat spaces stay yours.</h3><p>Imported personal chats are visible only to you, not to company owners or other members.</p></li>
+      <li><h3>Guest links are read-only and expire.</h3><p>A shared guest link shows only the chosen fact or space, expires on the date you set, and can be revoked early.</p></li>
+      <li><h3>Secrets are blocked before saving.</h3><p>Common API keys, passwords and private keys are rejected before a fact is stored.</p></li>
+      <li><h3>No cross-company leakage.</h3><p>Every query is scoped to one company at the database layer, and missing or forbidden items return the same answer so nothing reveals whether an item exists.</p></li>
+    </ul>
     </details>
+    </div>
   </div>
 </section>
 
-<section class="pilot sec" id="not-built" aria-labelledby="n-t">
-  <canvas class="orbs" aria-hidden="true"></canvas>
+<section id="not-built" aria-labelledby="n-t">
   <div class="wrap">
-    <div class="pilot-top">
+    <div class="sec-top">
       <h2 class="big" id="n-t">What is not built yet.</h2>
       <p class="lede">If something on this list is a requirement for you, tell us early.</p>
     </div>
@@ -129,13 +124,10 @@
 </section>
 
 <section class="close" aria-labelledby="z-t">
-  <canvas class="orbs" aria-hidden="true"></canvas>
-  <div class="wrap">
+  <div class="wrap sec-top mid">
     <h2 class="big" id="z-t">Ask us the hard questions.</h2>
-    <div class="close-row">
-      <p class="lede">Security questions go straight to security@orgram.online.</p>
-      <div class="acts"><a class="btn btn-white" href="mailto:security@orgram.online?subject=Orgram%20security">Email security</a></div>
-    </div>
+    <p class="lede">Security questions go straight to security@orgram.online.</p>
+    <div class="acts"><a class="btn btn-main" href="mailto:security@orgram.online?subject=Orgram%20security">Email security</a></div>
   </div>
 </section>
 </main>
