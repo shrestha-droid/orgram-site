@@ -82,6 +82,7 @@
       mem = window.Memory?.mount(cv, { facts: FACTS, spaces: SPACES, loop: Loop, still, intro: false, onOpen: (id) => show(FACTS[id].label, [id]) });
       mem?.hold(held);
       motion.setAttribute("aria-pressed", String(still));
+      document.documentElement.classList.toggle("still", still);   /* motion.js and motion.css follow this */
     };
 
     const show = (q, ids) => {
@@ -112,6 +113,7 @@
     ask.addEventListener("submit", (e) => { e.preventDefault(); const q = input.value.trim(); if (q) show(q, find(q)); else input.focus(); });
     chips.forEach((c) => c.addEventListener("click", () => { input.value = c.dataset.q; show(c.dataset.q, c.dataset.ids.split(" ").map(Number)); }));
     motion.addEventListener("click", () => { still = !still; mount(); });
+    cv.addEventListener("hold", (e) => mem?.hold(e.detail || held));   /* a scene in motion.js points at its facts */
     calm.addEventListener("change", () => { still = calm.matches; mount(); });
     mount();
   }

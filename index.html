@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#F8F3E9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1C1B1A" media="(prefers-color-scheme: dark)">
   <title>Orgram: one memory for your team and your AI tools</title>
   <meta name="description" content="Save a fact once and use it in Claude, ChatGPT or any AI app that can add a server. Every fact shows who owns it, where it came from and who approved it.">
@@ -22,20 +22,24 @@
   <meta name="twitter:description" content="Save a fact once and use it in Claude, ChatGPT or any AI app that can add a server. Every fact shows who owns it, where it came from and who approved it.">
   <meta name="twitter:image" content="https://orgram.online/assets/og.png">
   <meta name="twitter:image:alt" content="Orgram: save a fact once and use it with any AI.">
-  <script src="currency.js?v=5614fdc"></script>
-  <script src="theme.js?v=5614fdc"></script>
-  <link rel="stylesheet" href="home.css?v=5614fdc">
-  <script src="book.js?v=5614fdc" defer></script>
-  <script src="orbital.js?v=5614fdc" defer></script>
-  <script src="memory.js?v=5614fdc" defer></script>
-  <script src="home.js?v=5614fdc" defer></script>
+  <script src="currency.js?v=452b36f"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap">
+  <link rel="stylesheet" href="home.css?v=452b36f">
+  <link rel="stylesheet" href="motion.css?v=452b36f">
+  <script src="book.js?v=452b36f" defer></script>
+  <script src="orbital.js?v=452b36f" defer></script>
+  <script src="memory.js?v=452b36f" defer></script>
+  <script src="home.js?v=452b36f" defer></script>
+  <script src="motion.js?v=452b36f" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://orgram.online/#org", "name": "Orgram", "url": "https://orgram.online/", "logo": "https://orgram.online/favicon.svg", "contactPoint": [{"@type": "ContactPoint", "contactType": "customer support", "email": "hello@orgram.online"}, {"@type": "ContactPoint", "contactType": "security", "email": "security@orgram.online"}]}, {"@type": "SoftwareApplication", "name": "Orgram", "url": "https://orgram.online/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "description": "Save a fact once and use it in Claude, ChatGPT or any AI app that can add a server. Every fact shows who owns it, where it came from and who approved it.", "publisher": {"@id": "https://orgram.online/#org"}, "featureList": ["Every fact shows who owns it, where it came from and who approved it", "AI tools see only what the person who connected them may see", "Every read is logged on the server"]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="head">
   <div class="wrap head-in">
-    <a class="brand" href="./" aria-label="Orgram home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 1.50L15.00 3.25L15.00 7.50L10.50 7.50L7.50 10.50L7.50 19.88L3.00 17.25L3.00 6.75z"/><path d="M12.00 22.50L9.00 20.75L9.00 16.50L13.50 16.50L16.50 13.50L16.50 4.12L21.00 6.75L21.00 17.25z"/></svg>Orgram</a>
+    <a class="brand" href="./" aria-label="Orgram home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 1.50L15.00 3.25L15.00 7.50L10.50 7.50L7.50 10.50L7.50 19.88L3.00 17.25L3.00 6.75z"/><path d="M12.00 22.50L9.00 20.75L9.00 16.50L13.50 16.50L16.50 13.50L16.50 4.12L21.00 6.75L21.00 17.25z"/></svg><span class="word"><i style="--i:0">O</i><i style="--i:1">r</i><i style="--i:2">g</i><i style="--i:3">r</i><i style="--i:4">a</i><i style="--i:5">m</i></span></a>
     <nav class="nav" aria-label="Main">
       <a href="./#how">How it works</a>
       <a href="pricing.html">Pricing</a>
@@ -67,7 +71,43 @@
     <div class="acts"><a class="btn btn-main" href="https://app.orgram.online">Start free</a><a class="quiet" data-book href="mailto:hello@orgram.online?subject=Book%20a%20call%20about%20Orgram">Book a call</a></div>
   </div>
   <div class="view" role="group" aria-label="Try Orgram with a sample company">
-    <div>
+    <p class="line" data-s="1">Save it once.</p>
+    <p class="line" data-s="2">Someone approves it.</p>
+    <p class="line now" data-s="3">Any AI can use it.</p>
+    <p class="line" data-s="4">Each person sees only theirs.</p>
+    <div class="steps" id="steps" role="group" aria-label="Choose a scene" hidden>
+      <button type="button" data-s="1" aria-label="Save it once."><i></i></button>
+      <button type="button" data-s="2" aria-label="Someone approves it."><i></i></button>
+      <button type="button" class="now" data-s="3" aria-label="Any AI can use it."><i></i></button>
+      <button type="button" data-s="4" aria-label="Each person sees only theirs."><i></i></button>
+    </div>
+    <div class="panel" data-s="1">
+      <p class="gate-who">Olivia tells Claude</p>
+      <p class="said">Save this: Client A launches on 14 March.</p>
+      <div class="card fact">
+        <p class="fact-q">Claude proposed this for Olivia</p>
+        <p class="fact-t">Client A's launch date is 14 March.</p>
+        <dl class="pts">
+          <div><span class="pt" aria-hidden="true">O</span><dt>Owner</dt><dd>Olivia</dd></div>
+          <div><span class="pt" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6.8 9.2a2.8 2.8 0 0 0 4 0l2-2a2.8 2.8 0 0 0-4-4l-.7.7M9.2 6.8a2.8 2.8 0 0 0-4 0l-2 2a2.8 2.8 0 0 0 4 4l.7-.7"/></svg></span><dt>Source</dt><dd>Kickoff call notes, 2 Dec</dd></div>
+          <div><span class="pt" aria-hidden="true">?</span><dt>Approved by</dt><dd>Waiting for Emma</dd></div>
+          <div><span class="pt" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1.5 8S4 3.7 8 3.7 14.5 8 14.5 8 12 12.300 8 12.300 1.500 8 1.500 8z"/><circle cx="8" cy="8" r="1.8"/></svg></span><dt>Visible to</dt><dd>Members of Client A delivery</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="panel" data-s="2">
+      <p class="gate-who">Emma leads the space, so Emma decides</p>
+      <div class="card fact">
+        <p class="fact-q">Claude proposed this for Olivia</p>
+        <p class="fact-t">Client A's launch date is 14 March.</p>
+        <p class="gate-old">Owner Olivia. From Kickoff call notes, 2 Dec.</p>
+        <div class="verdict">
+          <p class="do" aria-hidden="true"><span class="btn btn-main">Approve</span><span class="btn btn-line">Reject</span></p>
+          <p class="did"><span class="pt ok" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.3 3.2L13 4.8"/></svg></span>Approved by Emma</p>
+        </div>
+      </div>
+    </div>
+    <div class="panel now" data-s="3">
       <form class="ask" id="ask">
         <label class="sr" for="ask-in">Ask the sample company a question</label>
         <input id="ask-in" type="text" value="When does Client A launch?" maxlength="120" autocomplete="off" enterkeyhint="search">
@@ -89,9 +129,21 @@
         </dl>
       </div>
     </div>
+    <div class="panel" data-s="4">
+      <div class="card fact">
+        <p class="fact-q">Emma, who leads the space</p>
+        <p><span class="ink">Staging resets every Sunday at 02:00 IST.</span></p>
+        <p><span class="ink">Internal blended cost on this project is 2,100 rupees per hour.</span></p>
+      </div>
+      <div class="card fact">
+        <p class="fact-q">Client A, by guest link</p>
+        <p><span class="ink">Staging resets every Sunday at 02:00 IST.</span></p>
+        <p class="cut"><span class="ink" aria-hidden="true">Internal blended cost on this project is 2,100 rupees per hour.</span><span class="sr">Not sent to this reader.</span></p>
+      </div>
+    </div>
     <div class="orb">
       <canvas id="mem" role="img" aria-label="A slowly turning sphere of cards. Each card is one saved fact."></canvas>
-      <button type="button" class="motion" id="motion" aria-pressed="false" aria-label="Pause the sphere"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3v10M11 3v10"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
+      <button type="button" class="motion" id="motion" aria-pressed="false" aria-label="Pause motion"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3v10M11 3v10"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
     </div>
   </div>
   <p class="fine view-note">Sample company, sample data. Ask it something else, or open a card.</p>
@@ -198,6 +250,29 @@
     <p class="lede">Start on the Free plan. If it is full, you join the waitlist. Pro is <span class="inr">₹499 a month.</span><span class="usd">$9.99 a month. Paying in dollars is not open yet.</span></p>
     <div class="acts"><a class="btn btn-main" href="https://app.orgram.online">Start free</a><a class="quiet" data-book href="mailto:hello@orgram.online?subject=Book%20a%20call%20about%20Orgram">Book a call</a></div>
   </div>
+  <div class="wrap plans">
+    <div class="rates">
+      <article class="card rate">
+        <div><h3>Free</h3><p class="fine">For one person.</p></div>
+        <div><p class="price"><b><span class="inr">₹0</span><span class="usd">$0</span></b></p></div>
+        <a class="btn btn-line" href="https://app.orgram.online">Start free</a>
+        <ul><li>Up to two AI tools</li><li>20 MB of files</li><li>Works in your browser, on a computer or phone</li><li>Sharing with other people is not included</li></ul>
+      </article>
+      <article class="card rate">
+        <div><h3>Pro</h3><p class="fine">For one person with more tools.</p></div>
+        <div><p class="price inr"><b>₹499</b> <span>for 1 month</span></p><p class="price usd"><b>$9.99</b> <span>a month</span></p></div>
+        <a class="btn btn-main" href="https://app.orgram.online/#plans">Get Pro</a>
+        <ul><li>Up to four AI tools on one memory</li><li>200 MB of files</li><li>Share with other people on Pro or Ultra</li></ul>
+      </article>
+      <article class="card rate">
+        <div><h3>Ultra</h3><p class="fine">For one person who shares with anyone.</p></div>
+        <div><p class="price inr"><b>₹999</b> <span>for 1 month</span></p><p class="price usd"><b>$19.99</b> <span>a month</span></p></div>
+        <a class="btn btn-main" href="https://app.orgram.online/#plans">Get Ultra</a>
+        <ul><li>As many AI tools as you need</li><li>500 MB of files</li><li>Share with anyone, Free users too</li></ul>
+      </article>
+    </div>
+    <p class="fine">Pro and Ultra renew at the full price until you cancel. <span class="inr">Prices for 3, 6 and 12 months are on the <a href="pricing.html">pricing page</a>.</span><span class="usd">Yearly prices are on the <a href="pricing.html">pricing page</a>.</span></p>
+  </div>
 </section>
 </main>
 
@@ -211,11 +286,6 @@
       <a href="mailto:hello@orgram.online">hello@orgram.online</a>
       <a href="mailto:security@orgram.online">security@orgram.online</a>
     </nav>
-    <fieldset class="theme" aria-label="Theme">
-      <label><input type="radio" name="theme" value="system" checked><span>System</span></label>
-      <label><input type="radio" name="theme" value="light"><span>Light</span></label>
-      <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
-    </fieldset>
     <p>Built by Shrestha Pandey · © 2026 Orgram</p>
   </div>
 </footer>

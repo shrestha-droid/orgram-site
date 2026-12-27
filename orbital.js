@@ -50,7 +50,9 @@
       const ct = Math.cos(sp.tilt), st = Math.sin(sp.tilt);
       return [sp.x + x * sp.r, sp.y + (y * ct - z * st) * sp.r, y * st + z * ct];
     },
-    drawSphere(ctx, sp, t, g) {
+    // ink: draw plain lines in this "r,g,b" colour, with no glow. Without it, the lit version.
+    drawSphere(ctx, sp, t, g, ink = MOON) {
+      const lit = ink === MOON;
       const R = sp.r, cx = sp.x, cy = sp.y, co = sp.kind === 'company';
       ctx.lineWidth = 1;
       // dial bezel: rotating ticks
@@ -61,15 +63,15 @@
         const a = rot + i / nT * TAU, c = Math.cos(a), s = Math.sin(a), r0 = R + 3, r1 = R + (M ? 9 : 5), P = M ? major : minor;
         P.moveTo(cx + c * r0, cy + s * r0); P.lineTo(cx + c * r1, cy + s * r1);
       }
-      ctx.strokeStyle = rgba(MOON, .45); ctx.stroke(minor); ctx.strokeStyle = rgba(MOON, .95); ctx.stroke(major);
-      ctx.strokeStyle = rgba(MOON, .42); if (co) ctx.setLineDash([2, 4]);
+      ctx.strokeStyle = rgba(ink, .45); ctx.stroke(minor); ctx.strokeStyle = rgba(ink, .95); ctx.stroke(major);
+      ctx.strokeStyle = rgba(ink, .42); if (co) ctx.setLineDash([2, 4]);
       ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
       // radar sweep along the bezel
       const sw = t * .7 + sp.phase * TAU; ctx.lineWidth = 1.5;
-      for (let k = 0; k < 12; k++) { ctx.strokeStyle = rgba(EMB, .10 + k * .08); ctx.beginPath(); ctx.arc(cx, cy, R, sw + k * .05, sw + (k + 1) * .05); ctx.stroke(); }
+      for (let k = 0; k < 12; k++) { ctx.strokeStyle = rgba(lit ? EMB : ink, .10 + k * .08); ctx.beginPath(); ctx.arc(cx, cy, R, sw + k * .05, sw + (k + 1) * .05); ctx.stroke(); }
       ctx.lineWidth = 1;
       // inner reference circle
-      ctx.setLineDash([1, 3]); ctx.strokeStyle = rgba(MOON, .28); ctx.beginPath(); ctx.arc(cx, cy, R * .3, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+      ctx.setLineDash([1, 3]); ctx.strokeStyle = rgba(ink, .28); ctx.beginPath(); ctx.arc(cx, cy, R * .3, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
       // orbits: back half faint, front half crisp
       for (const ring of g.rings) {
         const front = new Path2D(), back = new Path2D(); let px = 0, py = 0, pz = 0;
@@ -78,26 +80,28 @@
           if (i) { const P = Z + pz > 0 ? front : back; P.moveTo(px, py); P.lineTo(X, Y); }
           px = X; py = Y; pz = Z;
         }
-        ctx.strokeStyle = rgba(MOON, .32); ctx.stroke(back); ctx.lineWidth = 1.4; ctx.strokeStyle = rgba(MOON, .95); ctx.stroke(front); ctx.lineWidth = 1;
+        ctx.strokeStyle = rgba(ink, .32); ctx.stroke(back); ctx.lineWidth = 1.4; ctx.strokeStyle = rgba(ink, .95); ctx.stroke(front); ctx.lineWidth = 1;
       }
       // satellites (facts in orbit); the first one is scarlet
       let first = true;
       for (const ring of g.rings) for (const s of ring.sats) {
         const [X, Y, Z] = this.ringPt(sp, ring, s.ph + t * s.sp, t), f = Z > 0, sz = f ? 4 : 2.5;
-        ctx.fillStyle = first ? rgba(SCAR, f ? 1 : .45) : rgba(MOON, f ? .95 : .6);
+        ctx.fillStyle = first ? rgba(SCAR, f ? 1 : .45) : rgba(ink, f ? .95 : .6);
         ctx.fillRect(Math.round(X - sz / 2), Math.round(Y - sz / 2), sz, sz);
         if (first && f) { ctx.strokeStyle = rgba(SCAR, .8); ctx.strokeRect(Math.round(X) - 3.5, Math.round(Y) - 3.5, 7, 7); }
         first = false;
       }
       // core: tight glow + sharp point + crosshair
-      ctx.globalCompositeOperation = 'lighter';
-      const gs = R * .80 * (1 + .07 * Math.sin(t * 2.1 + sp.phase * 9));
-      ctx.globalAlpha = .85; ctx.drawImage(GLOW_E, cx - gs / 2, cy - gs / 2, gs, gs);
-      const ms = Math.max(12, R * .16); ctx.globalAlpha = .9; ctx.drawImage(GLOW_M, cx - ms / 2, cy - ms / 2, ms, ms);
-      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = rgba(MOON, 1); ctx.beginPath(); ctx.arc(cx, cy, Math.max(1.6, R * .02), 0, TAU); ctx.fill();
+      if (lit) {
+        ctx.globalCompositeOperation = 'lighter';
+        const gs = R * .80 * (1 + .07 * Math.sin(t * 2.1 + sp.phase * 9));
+        ctx.globalAlpha = .85; ctx.drawImage(GLOW_E, cx - gs / 2, cy - gs / 2, gs, gs);
+        const ms = Math.max(12, R * .16); ctx.globalAlpha = .9; ctx.drawImage(GLOW_M, cx - ms / 2, cy - ms / 2, ms, ms);
+        ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+      }
+      ctx.fillStyle = rgba(ink, 1); ctx.beginPath(); ctx.arc(cx, cy, Math.max(1.6, R * .02), 0, TAU); ctx.fill();
       const c0 = Math.max(5, R * .07), c1 = c0 + Math.max(4, R * .07);
-      ctx.strokeStyle = rgba(MOON, .85); ctx.beginPath();
+      ctx.strokeStyle = rgba(ink, .85); ctx.beginPath();
       const X0 = Math.round(cx) + .5, Y0 = Math.round(cy) + .5;
       ctx.moveTo(X0 - c1, Y0); ctx.lineTo(X0 - c0, Y0); ctx.moveTo(X0 + c0, Y0); ctx.lineTo(X0 + c1, Y0);
       ctx.moveTo(X0, Y0 - c1); ctx.lineTo(X0, Y0 - c0); ctx.moveTo(X0, Y0 + c0); ctx.lineTo(X0, Y0 + c1); ctx.stroke();

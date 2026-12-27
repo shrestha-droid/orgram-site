@@ -1,0 +1,151 @@
+/* Home page only: no other page loads this file. It holds the cream, serif headlines, and the motion.
+   Everything here sits on top of home.css, which the other pages share unchanged. */
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --page: #F8F3E9; --card: #FFFDF8; --side: #EFE8DA; --fill: #EAE2D3; --on: #FFFDF8;
+    --rule: #E2D9C8; --rule-2: #CFC4B0;
+    --ink-2: #45403A; --muted: #635D56; --on-ink: #FFFDF8;
+    --shadow: 0 1px 2px rgba(74, 58, 32, .05), 0 6px 24px rgba(74, 58, 32, .06);
+    --mem-shade: #CDC3B3; --mem-back: #D0C6B7;
+  }
+}
+:root {
+  --sans: "Instrument Sans", ui-sans-serif, -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+}
+:root body { background: none; }              /* html paints the page, so the spheres can sit behind the text */
+:root .big { font-family: var(--serif); font-weight: 400; letter-spacing: -.028em; }
+:root .big em { font-style: italic; }
+:root main > section { position: relative; }
+:root main { overflow-x: clip; }              /* spheres hang off the edges without widening the page */
+
+/* Header: Sign in and Start free stay out of the menu at every width */
+.word { display: inline-flex; }
+.word i { font-style: normal; }
+:root .signin { white-space: nowrap; }
+@media (max-width: 860px) {
+  :root .signin { display: inline-flex; }
+  :root .head-in { gap: 12px; }
+}
+@media (max-width: 400px) {
+  :root .head .wrap { width: calc(100% - 32px); }
+  :root .brand { gap: 7px; font-size: 17px; }
+  :root .brand svg { width: 22px; height: 22px; }
+  :root .head-acts { gap: 2px; }
+  :root .signin { padding: 0 7px; }
+  :root .head .btn { padding: 0 13px; font-size: 14px; }
+  :root .menu-btn { margin-right: -10px; }
+}
+
+/* The frame: one line, four scenes, the same sphere */
+:root .view { grid-template-rows: auto auto 1fr; row-gap: 0; }
+.line { grid-area: 1 / 1 / 2 / -1; text-align: center; font: 400 clamp(32px, 4.6vw, 60px)/1.1 var(--serif); letter-spacing: -.025em; text-wrap: balance; }
+.steps { grid-area: 2 / 1 / 3 / -1; display: flex; justify-content: center; gap: 8px; margin: 8px 0 clamp(8px, 2vw, 24px); }
+.steps button { width: 52px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.steps i { display: block; height: 3px; border-radius: 2px; overflow: hidden; background: var(--rule-2); }
+.steps i::before { content: ""; display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; }
+.steps button:hover i { background: var(--muted); }
+/* the scene showing and every scene before it */
+.steps .now i::before, .steps button:has(~ .now) i::before { transform: none; }
+.panel { grid-area: 3 / 1; min-width: 0; }
+:root .orb { grid-area: 3 / 2; }
+.line, .panel { visibility: hidden; opacity: 0; }
+.line.now, .panel.now { visibility: visible; opacity: 1; }
+
+.panel .said { width: fit-content; max-width: 90%; margin-left: auto; padding: 12px 20px; border-radius: 20px; background: var(--rule); }
+.panel[data-s="1"] .gate-who { margin-bottom: 8px; text-align: right; }
+.panel[data-s="2"] .fact-t, .panel[data-s="1"] .fact-t { font-size: clamp(22px, 2.1vw, 28px); line-height: 1.2; }
+.panel[data-s="4"] .fact > p + p { margin-top: 12px; }
+.verdict { display: grid; align-items: center; margin-top: 26px; }
+.verdict > p { grid-area: 1 / 1; display: flex; align-items: center; gap: 10px; }
+.verdict .btn { cursor: default; }
+.did { font-weight: 600; font-size: 18px; }
+.do { opacity: 0; }
+
+/* Plans */
+:root .close .btn { min-width: 0; }
+.plans { margin-top: clamp(40px, 5vw, 72px); }
+:root .rates { margin-top: 0; }
+:root .rate { border-radius: 24px; padding: clamp(28px, 3vw, 40px); }
+:root .rate h3 { font: 400 32px/1.1 var(--serif); }
+:root .rate .btn { min-height: 54px; border-radius: 27px; }
+
+/* Spheres behind the page: fine lines only. motion.js adds the canvases. */
+.drift { position: absolute; z-index: -1; pointer-events: none; opacity: .34; max-width: none; }
+@media (prefers-color-scheme: dark) { .drift { opacity: .26; } }
+
+@media (max-width: 900px) {
+  :root .view { grid-template-rows: none; }
+  :root .orb { grid-area: 3 / 1; order: 0; height: min(66vw, 420px); }
+  .panel { grid-area: 4 / 1; }
+}
+@media (max-width: 640px) {
+  :root .view { padding-top: 32px; }
+  .line { font-size: min(6.6vw, 38px); }
+  :root .chips { flex-direction: row; flex-wrap: nowrap; margin-inline: -16px; padding-inline: 16px; overflow-x: auto; scrollbar-width: none; }
+  :root .chips button { flex: none; }
+  :root .view .pts { grid-template-columns: 1fr 1fr; gap: 18px 12px; }
+  :root .view .pts > div { column-gap: 10px; }
+  :root .view .pts > div::before { content: none; }
+  :root .plans .btn { min-width: 0; }
+  .drift { opacity: .2; }
+}
+
+/* Motion only for people who have not asked for less */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* The name folds into the mark, and the mark makes half a turn. It looks the same either way up. */
+  /* The name slides as one piece and only the fade runs letter by letter, so letters never overlap on the way. */
+  .word { transition: translate .4s var(--ease); }
+  .word i { transition: opacity .18s calc(var(--i) * 22ms); }
+  :root .brand svg { transition: rotate .8s var(--ease); }
+  .folded .word { translate: -14px 0; }
+  .folded .word i { opacity: 0; transition-delay: calc((5 - var(--i)) * 22ms); }
+  .folded .brand svg { rotate: 180deg; }
+
+  .hero-top > * { animation: arrive 1s var(--ease) backwards; }
+  .hero-top > :nth-child(2) { animation-delay: .12s; }
+  .hero-top > :nth-child(3) { animation-delay: .22s; }
+
+  .line, .panel { transition: opacity .3s, visibility .3s; }
+  .line.now { animation: arrive .8s var(--ease) backwards; }
+  .panel.now { transition: none; }
+  .panel.now > * { animation: arrive .8s var(--ease) .1s backwards; }
+  .panel[data-s="1"].now > .card { animation-delay: 1s; }
+  .panel[data-s="4"].now > .card + .card { animation-delay: .8s; }
+  .panel[data-s="4"].now .cut .ink { animation: cover .7s 1.9s backwards; }
+  .panel.now .do { animation: asked 2s backwards; }
+  .panel.now .do .btn-main { animation: press .4s 1.4s; }
+  .panel.now .did { animation: arrive .7s var(--ease) 1.9s backwards; }
+
+  /* The bar under the line is the clock: when it fills, motion.js shows the next scene. */
+  .auto .steps .now i::before { animation: fill 5s linear backwards paused; }
+  .auto .steps .now[data-s="3"] i::before { animation-duration: 7s; }
+  html:not(.still) .auto.live:not(:has(.panel.now[data-s="3"]:hover)) .steps .now i::before { animation-play-state: running; }
+
+  @keyframes arrive { from { opacity: 0; transform: translateY(24px); } }
+  @keyframes asked { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes press { 50% { transform: scale(.93); } }
+  @keyframes cover { from { color: var(--ink); background-color: transparent; } }
+  @keyframes fill { from { transform: scaleX(0); } }
+
+  /* Tied to the scroll bar. A browser without this shows the finished page. */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    :root .view { animation: frame linear both; animation-timeline: view(); animation-range: cover; }
+    :root .shot { animation: shot linear both; animation-timeline: view(); animation-range: cover; }
+    main > section:not(.hero) :is(.big, .lede, .acts, .pick, .sheet, .rows > li, details, .plans > .fine),
+    .gate > *, :root .rate { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0px entry 260px; }
+    .gate > :nth-child(2), :root .rate:nth-child(2) { animation-range: entry 50px entry 320px; }
+    :root .rate:nth-child(3) { animation-range: entry 100px entry 380px; }
+    .drift { animation: drift linear both; animation-timeline: view(); }
+
+    @keyframes frame { from { scale: .9; } 38%, 62% { scale: 1; } to { scale: .9; } }
+    /* The app picture is shorter than the frame above, so it starts to shrink as soon as it leaves the middle. */
+    @keyframes shot { from { scale: .8; } 46%, 54% { scale: 1; } to { scale: .8; } }
+    @keyframes rise { from { opacity: 0; translate: 0 44px; } }
+    @keyframes drift { from { translate: 0 70px; } to { translate: 0 -70px; } }
+  }
+}
+
+/* The pause button: also ends the motion tied to scrolling. Everything rests in its final place. */
+.still main * { animation: none !important; }
