@@ -71,53 +71,56 @@
 :root .rate h3 { font: 400 32px/1.1 var(--serif); }
 :root .rate .btn { min-height: 54px; border-radius: 27px; }
 
-/* Tested numbers. Red is Orgram, and every bar starts at zero and is to scale (--v is the percent of the full length).
-   The first chart is two tall columns, the other two are rows. The number sits inside its bar where it fits. */
-:root { --win: #C8102E; --lose: #7D756B; }     /* both carry white text */
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --win: #D9304A; } }
-:root[data-theme="dark"] { --win: #D9304A; }
+/* Tested numbers. Red is Orgram. In the first two charts every block is one answer, all the same size, and a filled
+   block is a right one, so the filled part is also the exact share (--v percent; --c by --r blocks).
+   The third chart is plain lengths. Each bar is one gradient cut into blocks by a mask; without masks it is a solid bar. */
+:root { --win-a: #C2052F; --win-b: #EE1535; --win-c: #FF5A3C; --lose: #7D756B; --empty: #ECE8E3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --win-a: #D60F3C; --win-b: #FF2B47; --win-c: #FF7350; --lose: #958D84; --empty: #373431; } }
+:root[data-theme="dark"] { --win-a: #D60F3C; --win-b: #FF2B47; --win-c: #FF7350; --lose: #958D84; --empty: #373431; }
 .proof { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 20px; margin-top: clamp(40px, 5vw, 72px); }
 .proof li { display: flex; flex-direction: column; container-type: inline-size; padding: clamp(20px, 2.4vw, 32px); border: 1px solid var(--rule); border-radius: 24px; background: var(--card); }
 .proof .tall { grid-row: span 2; }
 .proof h3 { font: 400 clamp(27px, 2.5vw, 34px)/1.1 var(--serif); letter-spacing: -.022em; text-wrap: balance; }
 .proof .tall h3 { font-size: clamp(34px, 4vw, 54px); line-height: 1.02; letter-spacing: -.03em; }
 .proof-sub { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
-.proof-n { font-weight: 600; line-height: .86; letter-spacing: -.055em; font-variant-numeric: lining-nums; white-space: nowrap; }
+.proof-n { font-weight: 600; font-size: 50px; line-height: .86; letter-spacing: -.05em; font-variant-numeric: lining-nums; white-space: nowrap; }
 .proof-n small { font-weight: 500; font-size: 16px; letter-spacing: 0; }
 .proof-who { font-weight: 600; font-size: 16px; line-height: 1.3; }
-.proof-of { font-size: 15px; line-height: 1.3; }
-.proof-foot { margin-top: 14px; font-size: 14px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
-.bars > div { --bar: var(--lose); position: relative; }
-.bars > .new { --bar: var(--win); }
+.proof-of { font-size: 15px; line-height: 1.3; color: var(--muted); }
+.old .proof-n { color: var(--muted); }
+.proof-foot { margin-top: 30px; font-size: 14px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
 
-/* rows: the name and the count above, the bar below */
-.bars { display: grid; gap: 16px; margin-top: auto; padding-top: 20px; }
-.proof li:not(.tall) .bars > div { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6px 12px; }
-.proof li:not(.tall) .proof-of { grid-area: 1 / 2; color: var(--muted); }
-.proof li:not(.tall) .proof-n { grid-area: 2 / 1 / 3 / -1; display: flex; align-items: center; gap: .18em; height: 64px; font-size: 46px; border-radius: 0 8px 8px 0;
-  background: linear-gradient(var(--bar) 0 0) 0 / calc(var(--v) * 1%) 100% no-repeat; }
-.proof li.pct:not(.tall) .proof-n { background-color: var(--side); }
-.proof li:not(.tall) div:not(.in) > .proof-n { padding-left: calc(var(--v) * 1% + 12px); }
-.proof li:not(.tall) .in > .proof-n { justify-content: flex-end; padding-right: calc((100 - var(--v)) * 1% + 14px); color: #fff; }
+/* rows: the number and its name above, the blocks below */
+.bars { display: grid; gap: 38px; margin-top: auto; padding-top: 28px; }
+.bars > div { --to: 90deg; --bar: linear-gradient(var(--lose) 0 0); --long: calc(var(--v) * 1%) 100%; --deep: calc(var(--r, 1) * 30px);
+  display: grid; grid-template: auto auto var(--deep) / auto 1fr; column-gap: 14px; }
+.bars > .new { --bar: linear-gradient(var(--to), var(--win-a), var(--win-b) 48%, var(--win-c)); }
+.bars .proof-n { grid-area: 1 / 1 / 3 / 2; align-self: center; }
+.bars .proof-who { grid-area: 1 / 2; align-self: end; }
+.bars .proof-of { grid-area: 2 / 2; }
+.bars > div::before, .bars > div::after { content: ""; grid-area: 3 / 1 / 4 / -1; margin-top: 12px; margin-bottom: -12px; border-radius: 5px; }
+.bars > div::after { background: var(--bar) 0 100% / var(--long) no-repeat; }
+.pct .bars > div::before { background: var(--empty); }
+.pct .bars > div::before, .pct .bars > div::after { border-radius: 0;
+  -webkit-mask: var(--block) 0 0 / calc(100% / var(--c)) calc(100% / var(--r)); mask: var(--block) 0 0 / calc(100% / var(--c)) calc(100% / var(--r)); }
+.proof { --block: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1.5' y='1.5' rx='4' style='width:calc(100%25 - 3px);height:calc(100%25 - 3px)'/%3E%3C/svg%3E"); }
+.proof li:not(.pct) .bars > div::after { background: var(--bar); width: calc(var(--v) * 1%); }
 
-/* columns: the outline is 100%, so a zero is an empty box standing on the line */
-.tall .bars { flex: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; min-height: 420px; }
-.tall .bars > div { display: flex; flex-direction: column; justify-content: flex-end; padding: 16px clamp(12px, 5cqi, 22px); isolation: isolate; border-bottom: 5px solid var(--bar); }
-.tall .bars > div::before, .tall .bars > div::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 10px 10px 0 0; }
-.tall .bars > div::before { border: 2px solid var(--rule-2); border-bottom: 0; }
-.tall .bars > div::after { top: auto; bottom: -1px; height: calc(var(--v) * 1% + 1px); border-radius: 0; background: var(--bar); }
-.tall .proof-n { order: -1; margin-bottom: 18px; font-size: clamp(50px, 20cqi, 124px); }
-.tall .proof-who { font-size: clamp(16px, 3.8cqi, 20px); }
-.tall .proof-of { font-size: clamp(15px, 3.4cqi, 17px); }
-.tall .in { color: #fff; }
-.tall .in .proof-n { margin-bottom: auto; padding-top: calc(26px + 7%); }
+/* columns: full height is 100%. One column of blocks against four, because 14 and 56 answers were checked. */
+.tall .bars { flex: 1; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(14px, 5cqi, 28px); align-items: end; }
+.tall .bars > div { --to: 0deg; --long: 100% calc(var(--v) * 1%); --deep: 490px; grid-template: auto auto auto var(--deep) / minmax(0, 1fr); }
+.tall .bars .proof-n { grid-area: 1 / 1; margin-bottom: 14px; font-size: clamp(50px, 17cqi, 104px); }
+.tall .bars .proof-who { grid-area: 2 / 1; font-size: clamp(15px, 3.6cqi, 19px); }
+.tall .bars .proof-of { grid-area: 3 / 1; }
+.tall .bars > div::before, .tall .bars > div::after { grid-area: 4 / 1; }
+.tall .bars > .old::before, .tall .bars > .old::after { width: 50%; }
 
 .proof-note { max-width: 40em; margin: clamp(28px, 3vw, 40px) auto 0; text-align: center; text-wrap: balance; color: var(--ink-2); }
 .proof-note span { white-space: nowrap; }
 .proof-note b { font-weight: 600; color: var(--ink); }
 @media (max-width: 900px) {
   .proof { grid-template-columns: minmax(0, 36rem); justify-content: center; gap: 14px; }
-  .tall .bars { min-height: 380px; }
+  .tall .bars > div { --deep: 364px; }
 }
 
 /* Spheres behind the page: fine lines only. motion.js adds the canvases. */
@@ -186,9 +189,10 @@
     .gate > *, :root .rate { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0px entry 260px; }
     .gate > :nth-child(2), :root .rate:nth-child(2) { animation-range: entry 50px entry 320px; }
     :root .rate:nth-child(3) { animation-range: entry 100px entry 380px; }
-    /* each bar is wiped open with its number, so white text never shows without its bar */
-    .tall .in { animation: grow-up linear backwards; animation-timeline: view(); animation-range: entry 15% entry 95%; }
-    .proof li:not(.tall) .proof-n { animation: grow-out linear backwards; animation-timeline: view(); animation-range: entry 50% entry calc(100% + 90px); }
+    /* the filled blocks land one row at a time; the numbers never wait for them */
+    .tall .bars > .new::after { animation: grow-up steps(14) backwards; animation-timeline: view(); animation-range: entry 10% entry 100%; }
+    .proof li:not(.tall) .bars > div::after { animation: grow-out steps(12) backwards; animation-timeline: view(); animation-range: entry 0% entry calc(100% + 60px); }
+    .proof li:not(.pct) .bars > div::after { animation-timing-function: linear; }
     .drift { animation: drift linear both; animation-timeline: view(); }
 
     @keyframes frame { from { scale: .9; } 38%, 62% { scale: 1; } to { scale: .9; } }
@@ -202,4 +206,4 @@
 }
 
 /* The pause button: also ends the motion tied to scrolling. Everything rests in its final place. */
-.still main * { animation: none !important; }
+.still main *, .still .bars > div::after { animation: none !important; }
