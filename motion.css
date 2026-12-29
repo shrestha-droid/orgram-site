@@ -71,6 +71,55 @@
 :root .rate h3 { font: 400 32px/1.1 var(--serif); }
 :root .rate .btn { min-height: 54px; border-radius: 27px; }
 
+/* Tested numbers. Red is Orgram, and every bar starts at zero and is to scale (--v is the percent of the full length).
+   The first chart is two tall columns, the other two are rows. The number sits inside its bar where it fits. */
+:root { --win: #C8102E; --lose: #7D756B; }     /* both carry white text */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --win: #D9304A; } }
+:root[data-theme="dark"] { --win: #D9304A; }
+.proof { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 20px; margin-top: clamp(40px, 5vw, 72px); }
+.proof li { display: flex; flex-direction: column; container-type: inline-size; padding: clamp(20px, 2.4vw, 32px); border: 1px solid var(--rule); border-radius: 24px; background: var(--card); }
+.proof .tall { grid-row: span 2; }
+.proof h3 { font: 400 clamp(27px, 2.5vw, 34px)/1.1 var(--serif); letter-spacing: -.022em; text-wrap: balance; }
+.proof .tall h3 { font-size: clamp(34px, 4vw, 54px); line-height: 1.02; letter-spacing: -.03em; }
+.proof-sub { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.proof-n { font-weight: 600; line-height: .86; letter-spacing: -.055em; font-variant-numeric: lining-nums; white-space: nowrap; }
+.proof-n small { font-weight: 500; font-size: 16px; letter-spacing: 0; }
+.proof-who { font-weight: 600; font-size: 16px; line-height: 1.3; }
+.proof-of { font-size: 15px; line-height: 1.3; }
+.proof-foot { margin-top: 14px; font-size: 14px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+.bars > div { --bar: var(--lose); position: relative; }
+.bars > .new { --bar: var(--win); }
+
+/* rows: the name and the count above, the bar below */
+.bars { display: grid; gap: 16px; margin-top: auto; padding-top: 20px; }
+.proof li:not(.tall) .bars > div { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6px 12px; }
+.proof li:not(.tall) .proof-of { grid-area: 1 / 2; color: var(--muted); }
+.proof li:not(.tall) .proof-n { grid-area: 2 / 1 / 3 / -1; display: flex; align-items: center; gap: .18em; height: 64px; font-size: 46px; border-radius: 0 8px 8px 0;
+  background: linear-gradient(var(--bar) 0 0) 0 / calc(var(--v) * 1%) 100% no-repeat; }
+.proof li.pct:not(.tall) .proof-n { background-color: var(--side); }
+.proof li:not(.tall) div:not(.in) > .proof-n { padding-left: calc(var(--v) * 1% + 12px); }
+.proof li:not(.tall) .in > .proof-n { justify-content: flex-end; padding-right: calc((100 - var(--v)) * 1% + 14px); color: #fff; }
+
+/* columns: the outline is 100%, so a zero is an empty box standing on the line */
+.tall .bars { flex: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; min-height: 420px; }
+.tall .bars > div { display: flex; flex-direction: column; justify-content: flex-end; padding: 16px clamp(12px, 5cqi, 22px); isolation: isolate; border-bottom: 5px solid var(--bar); }
+.tall .bars > div::before, .tall .bars > div::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 10px 10px 0 0; }
+.tall .bars > div::before { border: 2px solid var(--rule-2); border-bottom: 0; }
+.tall .bars > div::after { top: auto; bottom: -1px; height: calc(var(--v) * 1% + 1px); border-radius: 0; background: var(--bar); }
+.tall .proof-n { order: -1; margin-bottom: 18px; font-size: clamp(50px, 20cqi, 124px); }
+.tall .proof-who { font-size: clamp(16px, 3.8cqi, 20px); }
+.tall .proof-of { font-size: clamp(15px, 3.4cqi, 17px); }
+.tall .in { color: #fff; }
+.tall .in .proof-n { margin-bottom: auto; padding-top: calc(26px + 7%); }
+
+.proof-note { max-width: 40em; margin: clamp(28px, 3vw, 40px) auto 0; text-align: center; text-wrap: balance; color: var(--ink-2); }
+.proof-note span { white-space: nowrap; }
+.proof-note b { font-weight: 600; color: var(--ink); }
+@media (max-width: 900px) {
+  .proof { grid-template-columns: minmax(0, 36rem); justify-content: center; gap: 14px; }
+  .tall .bars { min-height: 380px; }
+}
+
 /* Spheres behind the page: fine lines only. motion.js adds the canvases. */
 .drift { position: absolute; z-index: -1; pointer-events: none; opacity: .34; max-width: none; }
 @media (prefers-color-scheme: dark) { .drift { opacity: .26; } }
@@ -133,16 +182,21 @@
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     :root .view { animation: frame linear both; animation-timeline: view(); animation-range: cover; }
     :root .shot { animation: shot linear both; animation-timeline: view(); animation-range: cover; }
-    main > section:not(.hero) :is(.big, .lede, .acts, .pick, .sheet, .rows > li, details, .plans > .fine),
+    main > section:not(.hero) :is(.big, .lede, .acts, .pick, .sheet, .rows > li, .proof li, .proof-note, details, .plans > .fine),
     .gate > *, :root .rate { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0px entry 260px; }
     .gate > :nth-child(2), :root .rate:nth-child(2) { animation-range: entry 50px entry 320px; }
     :root .rate:nth-child(3) { animation-range: entry 100px entry 380px; }
+    /* each bar is wiped open with its number, so white text never shows without its bar */
+    .tall .in { animation: grow-up linear backwards; animation-timeline: view(); animation-range: entry 15% entry 95%; }
+    .proof li:not(.tall) .proof-n { animation: grow-out linear backwards; animation-timeline: view(); animation-range: entry 50% entry calc(100% + 90px); }
     .drift { animation: drift linear both; animation-timeline: view(); }
 
     @keyframes frame { from { scale: .9; } 38%, 62% { scale: 1; } to { scale: .9; } }
     /* The app picture is shorter than the frame above, so it starts to shrink as soon as it leaves the middle. */
     @keyframes shot { from { scale: .8; } 46%, 54% { scale: 1; } to { scale: .8; } }
     @keyframes rise { from { opacity: 0; translate: 0 44px; } }
+    @keyframes grow-up { from { clip-path: inset(100% 0 0); } }
+    @keyframes grow-out { from { clip-path: inset(0 100% 0 0); } }
     @keyframes drift { from { translate: 0 70px; } to { translate: 0 -70px; } }
   }
 }
